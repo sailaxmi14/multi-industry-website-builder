@@ -1,0 +1,331 @@
+{
+  "database": "MultiIndustryWebsiteBuilderDB",
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1797939889200"
+    }
+  },
+  "collections": {
+    "businessprofiles": [
+      {
+        "_id": {
+          "$oid": "6b296a7e2b5e36c3da1f1537"
+        },
+        "userId": {
+          "$oid": "6b295e7ab90b5c7945dbf76a"
+        },
+        "companyName": "Apex Hospital",
+        "industry": "Healthcare",
+        "logo": "https://res.cloudinary.com/k6ztbvjb/image/upload/v1797915952/adleway/business-images/hb19nvp7jukcn1af7tkr.jpg",
+        "tagline": "Trusted Healthcare for Every Family",
+        "about": "Apex Hospital provides advanced healthcare services with experienced doctors and modern medical facilities.",
+        "founder": {
+          "name": "Ravi Kumar",
+          "designation": "Managing Director",
+          "image": "https://res.cloudinary.com/k6ztbvjb/image/upload/v1797915953/adleway/business-images/wx7fejenp3udbpakd2pu.jpg",
+          "description": "Ravi Kumar is a healthcare professional with over 20 years of experience."
+        },
+        "services": [
+          {
+            "name": "Cardiology",
+            "description": "Advanced heart care and treatment.",
+            "image": "https://example.com/cardiology.jpg",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f1538"
+            }
+          },
+          {
+            "name": "Neurology",
+            "description": "Specialized brain and nervous system treatment.",
+            "image": "https://example.com/neurology.jpg",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f1539"
+            }
+          },
+          {
+            "name": "Orthopedics",
+            "description": "Bone and joint care services.",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f153a"
+            }
+          }
+        ],
+        "portfolio": [
+          {
+            "title": "Free Health Camp",
+            "description": "Organized a free healthcare camp for rural communities.",
+            "image": "https://example.com/healthcamp.jpg",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f153b"
+            }
+          }
+        ],
+        "gallery": [
+          "https://res.cloudinary.com/k6ztbvjb/image/upload/v1797915955/adleway/business-images/glhv12kr7zf2ieem8arn.jpg",
+          "https://res.cloudinary.com/k6ztbvjb/image/upload/v1797915958/adleway/business-images/vadsovbqoxbnpuqejuwi.jpg"
+        ],
+        "statistics": [
+          {
+            "label": "Total Projects",
+            "value": "200",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f153c"
+            }
+          },
+          {
+            "label": "Total Clients",
+            "value": "7000",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f153d"
+            }
+          }
+        ],
+        "reviews": [
+          {
+            "customerName": "Sai",
+            "rating": {
+              "$numberInt": "5"
+            },
+            "comment": "Excellent healthcare services.",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f153e"
+            }
+          },
+          {
+            "customerName": "Priya",
+            "rating": {
+              "$numberInt": "4"
+            },
+            "comment": "Friendly staff and good facilities.",
+            "_id": {
+              "$oid": "6b296a7e2b5e36c3da1f153f"
+            }
+          }
+        ],
+        "mapLocation": "https://www.google.com/maps/place/Hyderabad",
+        "contact": {
+          "email": "contact@apexhospital.example",
+          "phone": "9123456789",
+          "address": "Gachibowli, Hyderabad, Telangana"
+        },
+        "socialLinks": {
+          "website": "https://example.com",
+          "facebook": "https://www.facebook.com/apexhospital",
+          "instagram": "https://www.instagram.com/apexhospitalofficial",
+          "linkedin": "https://www.linkedin.com/company/apexhospital"
+        },
+        "isPaid": true,
+        "isPublished": true,
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797876350924"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797922485814"
+          }
+        },
+        "__v": {
+          "$numberInt": "1"
+        },
+        "price": {
+          "$numberInt": "2999"
+        },
+        "selectedPlan": "Professional",
+        "slug": "apex-hospital"
+      }
+    ],
+    "industrythemes": [
+      {
+        "_id": {
+          "$oid": "6b2a13aaf93b18d73793edc3"
+        },
+        "industryName": "Healthcare",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797919658596"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "medical",
+        "primaryColor": "#1976D2",
+        "secondaryColor": "#FFFFFF",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797919658596"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b2a13abf93b18d73793edc4"
+        },
+        "industryName": "IT & Software",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797919658923"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "technology",
+        "primaryColor": "#172554",
+        "secondaryColor": "#06B6D4",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797919658923"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b2a13abf93b18d73793edc5"
+        },
+        "industryName": "Real Estate",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797919658951"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "property",
+        "primaryColor": "#166534",
+        "secondaryColor": "#D4AF37",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797919658951"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b2a13abf93b18d73793edc6"
+        },
+        "industryName": "Restaurant",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797919658985"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "food",
+        "primaryColor": "#EA580C",
+        "secondaryColor": "#7F1D1D",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797919658985"
+          }
+        }
+      }
+    ],
+    "orderpayments": [
+      {
+        "_id": {
+          "$oid": "6b2a196c9f219570b4dd3a8c"
+        },
+        "userId": {
+          "$oid": "6b295e7ab90b5c7945dbf76a"
+        },
+        "businessProfileId": {
+          "$oid": "6b296a7e2b5e36c3da1f1537"
+        },
+        "planName": "Professional",
+        "amount": {
+          "$numberInt": "2999"
+        },
+        "paymentStatus": "Success",
+        "transactionId": "SIM-4c5a0116-a08e-4223-8dd9-e18b1436002a",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797921132991"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797921132991"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ],
+    "users": [
+      {
+        "_id": {
+          "$oid": "6b295db964e3a28cfb835f5b"
+        },
+        "name": "Sailaxmi",
+        "email": "sailaxmi@gmail.com",
+        "password": "$2b$12$gVL5RUDKHFv/LoE7qjcJ1ejWhWdU9PilgCRffqCIdD0i6X0fmSnl.",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797873081222"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797873081222"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b295e7ab90b5c7945dbf76a"
+        },
+        "name": "Anitha",
+        "email": "anitha@gmail.com",
+        "password": "$2b$12$bVcHQLjcB841ZlmMV3IB7uebp0pA1EwXHQtPRbpCYgl8CaPnR4IiW",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797873274760"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797873274760"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b296f292b5e36c3da1f1568"
+        },
+        "name": "Second Test User",
+        "email": "seconduser@example.com",
+        "password": "$2b$12$3fXBEkjf6odQHgd6Eyokcuhynwp7xaUHQD5p6KU.SQxFJD1mAXbZK",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797877545317"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797877545317"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,600 @@
+{
+  "database": "test",
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1797942897621"
+    }
+  },
+  "collections": {
+    "templates": [
+      {
+        "_id": {
+          "$oid": "6b29500bf93b18d73792fdff"
+        },
+        "industry": "Healthcare",
+        "name": "Healthcare Professional",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797869577384"
+          }
+        },
+        "description": "Clean and professional hospital and clinic website template.",
+        "isActive": true,
+        "previewImage": "",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797869577384"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b29500bf93b18d73792fe00"
+        },
+        "name": "Modern IT Company",
+        "industry": "IT & Software",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797869577906"
+          }
+        },
+        "description": "Modern technology and software company website template.",
+        "isActive": true,
+        "previewImage": "",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797869577906"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b29500bf93b18d73792fe01"
+        },
+        "industry": "Real Estate",
+        "name": "Real Estate Premium",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797869577962"
+          }
+        },
+        "description": "Professional property and real estate website template.",
+        "isActive": true,
+        "previewImage": "",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797869577962"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b29500bf93b18d73792fe02"
+        },
+        "name": "Restaurant Classic",
+        "industry": "Restaurant",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797869577985"
+          }
+        },
+        "description": "Attractive restaurant website with food and service sections.",
+        "isActive": true,
+        "previewImage": "",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797869577985"
+          }
+        }
+      }
+    ],
+    "users": [
+      {
+        "_id": {
+          "$oid": "6b2a0c262c19b4971a3d9f48"
+        },
+        "name": "Test User",
+        "email": "anitha@gmail.com",
+        "password": "$2b$12$IPxWWhV7cap/nHR0mn6UaOWOYS9qjb5boXUPimt9YoAbPpaSHozT2",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797917734406"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797917734406"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b2a1dc86dd1cbe99fbd575c"
+        },
+        "name": "Madhuri",
+        "email": "madhuri@gmail.com",
+        "password": "$2b$12$UC3Ev9AnB9iVWTD/GzKVneEqdaIbpFLgXHz5VoZLqzNuSNvVMJaHu",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797922248541"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797922248541"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b2a22b8b8b0582a1be83691"
+        },
+        "name": "Madhuri",
+        "email": "madhuri1@gmail.com",
+        "password": "$2b$12$6uYqlBFWQ8jYrcWjwMAhGOlX/MLbX.88hrx6W9DUmq44fS/8CfyCG",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797923512653"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797923512653"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ],
+    "orderpayments": [
+      {
+        "_id": {
+          "$oid": "6b2a16e9b4def39d7d4a9baf"
+        },
+        "userId": {
+          "$oid": "6b2a0c262c19b4971a3d9f48"
+        },
+        "businessProfileId": {
+          "$oid": "6b2a11952c19b4971a3d9f49"
+        },
+        "planName": "Basic",
+        "amount": {
+          "$numberInt": "999"
+        },
+        "paymentStatus": "Success",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797920489395"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797920973947"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "transactionId": "MOCK-ab16010537dd07ca"
+      },
+      {
+        "_id": {
+          "$oid": "6b2a1c3b6dd1cbe99fbd575b"
+        },
+        "userId": {
+          "$oid": "6b2a0c262c19b4971a3d9f48"
+        },
+        "businessProfileId": {
+          "$oid": "6b2a11952c19b4971a3d9f49"
+        },
+        "planName": "Standard",
+        "amount": {
+          "$numberInt": "1999"
+        },
+        "paymentStatus": "Failed",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797921851562"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797921938309"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b2a1f616dd1cbe99fbd575e"
+        },
+        "userId": {
+          "$oid": "6b2a1dc86dd1cbe99fbd575c"
+        },
+        "businessProfileId": {
+          "$oid": "6b2a1f236dd1cbe99fbd575d"
+        },
+        "planName": "Basic",
+        "amount": {
+          "$numberInt": "999"
+        },
+        "paymentStatus": "Failed",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797922657955"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797922688139"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b2a2199b8b0582a1be83690"
+        },
+        "userId": {
+          "$oid": "6b2a1dc86dd1cbe99fbd575c"
+        },
+        "businessProfileId": {
+          "$oid": "6b2a1f236dd1cbe99fbd575d"
+        },
+        "planName": "Basic",
+        "amount": {
+          "$numberInt": "999"
+        },
+        "paymentStatus": "Success",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797923225825"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797923261997"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "transactionId": "MOCK-9d19be5f08ff09e5"
+      },
+      {
+        "_id": {
+          "$oid": "6b2a236db8b0582a1be83693"
+        },
+        "userId": {
+          "$oid": "6b2a22b8b8b0582a1be83691"
+        },
+        "businessProfileId": {
+          "$oid": "6b2a2339b8b0582a1be83692"
+        },
+        "planName": "Basic",
+        "amount": {
+          "$numberInt": "999"
+        },
+        "paymentStatus": "Success",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797923693289"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797923736027"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "transactionId": "MOCK-68bc1d2447befbdc"
+      },
+      {
+        "_id": {
+          "$oid": "6b2a246db8b0582a1be83694"
+        },
+        "userId": {
+          "$oid": "6b2a1dc86dd1cbe99fbd575c"
+        },
+        "businessProfileId": {
+          "$oid": "6b2a1f236dd1cbe99fbd575d"
+        },
+        "planName": "Standard",
+        "amount": {
+          "$numberInt": "1999"
+        },
+        "paymentStatus": "Success",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797923949264"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797923977197"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "transactionId": "MOCK-b6f14061d95d34bf"
+      },
+      {
+        "_id": {
+          "$oid": "6b2a2560b8b0582a1be83695"
+        },
+        "userId": {
+          "$oid": "6b2a22b8b8b0582a1be83691"
+        },
+        "businessProfileId": {
+          "$oid": "6b2a2339b8b0582a1be83692"
+        },
+        "planName": "Professional",
+        "amount": {
+          "$numberInt": "2999"
+        },
+        "paymentStatus": "Pending",
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797924192963"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797924192963"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        }
+      }
+    ],
+    "businessprofiles": [
+      {
+        "_id": {
+          "$oid": "6b2a11952c19b4971a3d9f49"
+        },
+        "userId": {
+          "$oid": "6b2a0c262c19b4971a3d9f48"
+        },
+        "companyName": "Anitha Healthcare",
+        "industry": "Healthcare",
+        "tagline": "Your Health, Our Happiness",
+        "about": "We provide trusted and quality healthcare services in Hyderabad.",
+        "services": [],
+        "portfolio": [],
+        "gallery": [],
+        "statistics": [],
+        "reviews": [],
+        "contact": {
+          "email": "contact@example.com",
+          "phone": "9876543210",
+          "address": "Hyderabad, Telangana"
+        },
+        "isPaid": true,
+        "isPublished": true,
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797919125873"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797920973976"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "price": {
+          "$numberInt": "999"
+        },
+        "selectedPlan": "Basic",
+        "slug": "anitha-healthcare-fe0bb0f0"
+      },
+      {
+        "_id": {
+          "$oid": "6b2a1f236dd1cbe99fbd575d"
+        },
+        "userId": {
+          "$oid": "6b2a1dc86dd1cbe99fbd575c"
+        },
+        "companyName": "Test Healthcare Clinic",
+        "industry": "Healthcare",
+        "tagline": "Quality healthcare for everyone",
+        "about": "A test website for payment verification.",
+        "services": [],
+        "portfolio": [],
+        "gallery": [],
+        "statistics": [],
+        "reviews": [],
+        "contact": {
+          "email": "testclinic@example.com",
+          "phone": "9876543210",
+          "address": "Hyderabad, Telangana"
+        },
+        "isPaid": true,
+        "isPublished": true,
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797922595062"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797923977227"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "price": {
+          "$numberInt": "1999"
+        },
+        "selectedPlan": "Standard",
+        "slug": "test-healthcare-clinic-c47c61dfe9d2"
+      },
+      {
+        "_id": {
+          "$oid": "6b2a2339b8b0582a1be83692"
+        },
+        "userId": {
+          "$oid": "6b2a22b8b8b0582a1be83691"
+        },
+        "companyName": "Test Healthcare Clinic",
+        "industry": "Healthcare",
+        "tagline": "Healthcare services you can trust",
+        "about": "Second test business for duplicate slug verification.",
+        "services": [],
+        "portfolio": [],
+        "gallery": [],
+        "statistics": [],
+        "reviews": [],
+        "contact": {
+          "email": "secondclinic@example.com",
+          "phone": "9876543210",
+          "address": "Hyderabad, Telangana"
+        },
+        "isPaid": true,
+        "isPublished": true,
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797923641519"
+          }
+        },
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797923736077"
+          }
+        },
+        "__v": {
+          "$numberInt": "0"
+        },
+        "price": {
+          "$numberInt": "999"
+        },
+        "selectedPlan": "Basic",
+        "slug": "test-healthcare-clinic-b8c61188bc0c"
+      }
+    ],
+    "industrythemes": [
+      {
+        "_id": {
+          "$oid": "6b294c94f93b18d73792fb4d"
+        },
+        "industryName": "Healthcare",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797868689960"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "medical",
+        "primaryColor": "#1976D2",
+        "secondaryColor": "#FFFFFF",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797868689960"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b294c94f93b18d73792fb4e"
+        },
+        "industryName": "IT & Software",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797868690749"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "technology",
+        "primaryColor": "#172554",
+        "secondaryColor": "#06B6D4",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797868690749"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b294c94f93b18d73792fb4f"
+        },
+        "industryName": "Real Estate",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797868690778"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "property",
+        "primaryColor": "#166534",
+        "secondaryColor": "#D4AF37",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797868690778"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "6b294c94f93b18d73792fb50"
+        },
+        "industryName": "Restaurant",
+        "__v": {
+          "$numberInt": "0"
+        },
+        "createdAt": {
+          "$date": {
+            "$numberLong": "1797868690816"
+          }
+        },
+        "fontFamily": "Arial",
+        "layout": "food",
+        "primaryColor": "#EA580C",
+        "secondaryColor": "#7F1D1D",
+        "updatedAt": {
+          "$date": {
+            "$numberLong": "1797868690816"
+          }
+        }
+      }
+    ]
+  }
+}
