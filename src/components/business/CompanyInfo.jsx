@@ -44,7 +44,8 @@ function CompanyInfo({ data, onChange }) {
           <option value="IT & Software">IT & Software</option>
           <option value="Real Estate">Real Estate</option>
           <option value="Restaurant">Restaurant</option>
-
+          <option value="Education">Education</option>
+          <option value="Other">Other</option>
         </select>
       </div>
 

@@ -1,9 +1,10 @@
+
 import api from "./api";
 
 // Create a new business profile
 export const createBusiness = async (businessData) => {
   try {
-    const response = await api.post("/website", businessData);
+    const response = await api.post("/business", businessData);
     return response.data;
   } catch (error) {
     throw error.response?.data || {
@@ -12,10 +13,10 @@ export const createBusiness = async (businessData) => {
   }
 };
 
-// Retrieve all business profiles of the logged-in user
+// Get the logged-in user's business profiles
 export const getBusinesses = async () => {
   try {
-    const response = await api.get("/website");
+    const response = await api.get("/business");
     return response.data;
   } catch (error) {
     throw error.response?.data || {
@@ -24,10 +25,10 @@ export const getBusinesses = async () => {
   }
 };
 
-// Retrieve a business profile by ID
+// Get one business profile
 export const getBusinessById = async (businessId) => {
   try {
-    const response = await api.get(`/website/${businessId}`);
+    const response = await api.get(`/business/${businessId}`);
     return response.data;
   } catch (error) {
     throw error.response?.data || {
@@ -36,11 +37,11 @@ export const getBusinessById = async (businessId) => {
   }
 };
 
-// Update an existing business profile
+// Update a business profile
 export const updateBusiness = async (businessId, businessData) => {
   try {
     const response = await api.put(
-      `/website/${businessId}`,
+      `/business/${businessId}`,
       businessData
     );
     return response.data;
@@ -54,7 +55,7 @@ export const updateBusiness = async (businessId, businessData) => {
 // Delete a business profile
 export const deleteBusiness = async (businessId) => {
   try {
-    const response = await api.delete(`/website/${businessId}`);
+    const response = await api.delete(`/business/${businessId}`);
     return response.data;
   } catch (error) {
     throw error.response?.data || {

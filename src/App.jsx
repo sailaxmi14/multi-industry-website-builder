@@ -6,13 +6,14 @@ import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
-import PublicWebsite from "./pages/public/PublicWebsite.jsx";
+
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import BusinessForm from "./pages/BusinessForm";
 import Templates from "./pages/Templates";
+import PublicWebsite from "./pages/public/PublicWebsite";
 import NotFound from "./pages/NotFound";
 
 import { ToastContainer } from "react-toastify";
@@ -35,7 +36,7 @@ function App() {
             path="/site/:slug"
             element={<PublicWebsite />}
           />
-             
+
           {/* Protected Routes */}
           <Route
             path="/dashboard"

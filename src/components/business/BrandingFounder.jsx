@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 function BrandingFounder({ data, onChange }) {
@@ -11,20 +12,10 @@ function BrandingFounder({ data, onChange }) {
       return;
     }
 
-    // Existing Cloudinary image
-    if (typeof data.logo === "string") {
-      setLogoPreview(data.logo);
-      return;
-    }
+    const previewURL = URL.createObjectURL(data.logo);
+    setLogoPreview(previewURL);
 
-    // Newly selected image
-    if (data.logo instanceof File) {
-      const previewURL = URL.createObjectURL(data.logo);
-
-      setLogoPreview(previewURL);
-
-      return () => URL.revokeObjectURL(previewURL);
-    }
+    return () => URL.revokeObjectURL(previewURL);
   }, [data.logo]);
 
   // Founder photo preview
@@ -34,22 +25,10 @@ function BrandingFounder({ data, onChange }) {
       return;
     }
 
-    // Existing Cloudinary image
-    if (typeof data.founderPhoto === "string") {
-      setFounderPreview(data.founderPhoto);
-      return;
-    }
+    const previewURL = URL.createObjectURL(data.founderPhoto);
+    setFounderPreview(previewURL);
 
-    // Newly selected image
-    if (data.founderPhoto instanceof File) {
-      const previewURL = URL.createObjectURL(
-        data.founderPhoto
-      );
-
-      setFounderPreview(previewURL);
-
-      return () => URL.revokeObjectURL(previewURL);
-    }
+    return () => URL.revokeObjectURL(previewURL);
   }, [data.founderPhoto]);
 
   // Handle image selection
@@ -70,22 +49,13 @@ function BrandingFounder({ data, onChange }) {
       return;
     }
 
-    if (file.size === 0) {
-      alert("Empty image files are not allowed.");
-      event.target.value = "";
-      return;
-    }
-
     if (file.size > 5 * 1024 * 1024) {
-      alert("Image size must not exceed 5 MB.");
+      alert("Image size must be less than 5 MB.");
       event.target.value = "";
       return;
     }
 
     onChange(fieldName, file);
-
-    // Allow selecting the same image again
-    event.target.value = "";
   };
 
   return (
@@ -108,9 +78,7 @@ function BrandingFounder({ data, onChange }) {
 
         {logoPreview && (
           <div className="mt-3">
-            <p className="text-muted">
-              Logo Preview
-            </p>
+            <p className="text-muted">Logo Preview</p>
 
             <img
               src={logoPreview}
@@ -153,9 +121,7 @@ function BrandingFounder({ data, onChange }) {
 
         {founderPreview && (
           <div className="mt-3">
-            <p className="text-muted">
-              Founder Photo Preview
-            </p>
+            <p className="text-muted">Founder Photo Preview</p>
 
             <img
               src={founderPreview}
@@ -172,9 +138,7 @@ function BrandingFounder({ data, onChange }) {
             <button
               type="button"
               className="btn btn-sm btn-danger d-block mt-2"
-              onClick={() =>
-                onChange("founderPhoto", null)
-              }
+              onClick={() => onChange("founderPhoto", null)}
             >
               Remove Photo
             </button>
@@ -193,7 +157,6 @@ function BrandingFounder({ data, onChange }) {
           className="form-control"
           placeholder="Enter founder name"
           value={data.founderName || ""}
-          maxLength={100}
           onChange={(event) =>
             onChange("founderName", event.target.value)
           }
@@ -211,7 +174,6 @@ function BrandingFounder({ data, onChange }) {
           rows="5"
           placeholder="Write a short biography about the founder..."
           value={data.founderBio || ""}
-          maxLength={2000}
           onChange={(event) =>
             onChange("founderBio", event.target.value)
           }

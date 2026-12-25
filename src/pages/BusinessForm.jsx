@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import "../assets/styles/business-form.css";
 
@@ -19,14 +20,46 @@ const sections = [
   "Contact Details"
 ];
 
-import {
-  createBusiness, getBusinessById, updateBusiness
-} from "../services/businessService";
-import { uploadBusinessImages } from "../services/uploadService";
-import { mapAPIToBusiness, mapBusinessToAPI } from "../utils/businessMapper";
+// Convert an uploaded image into a Base64 data URL.
+const convertImageToBase64 = (file) => {
+  return new Promise((resolve, reject) => {
+    if (!(file instanceof File)) {
+      resolve(file);
+      return;
+    }
 
-function emptyForm() {
-  return {
+    if (!file.type.startsWith("image/")) {
+      reject(new Error("Only image files are allowed."));
+      return;
+    }
+
+    if (file.size > 1024 * 1024) {
+      reject(
+        new Error(
+          `${file.name} is larger than 1 MB. Please choose a smaller image.`
+        )
+      );
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+
+    reader.onerror = () => {
+      reject(new Error(`Unable to read ${file.name}.`));
+    };
+
+    reader.readAsDataURL(file);
+  });
+};
+
+function BusinessForm() {
+  const navigate = useNavigate();
+
+  const [currentStep, setCurrentStep] = useState(0);
+
+  const [businessData, setBusinessData] = useState({
     companyInfo: {
       companyName: "",
       tagline: "",
@@ -49,7 +82,9 @@ function emptyForm() {
 
     businessStats: {
       totalProjects: "",
-      totalClients: ""
+      totalClients: "",
+      yearsOfExperience: "",
+      achievements: ""
     },
 
     reviewsTestimonials: {
@@ -68,229 +103,178 @@ function emptyForm() {
         linkedin: ""
       }
     }
+  });
 
-  };
-}
-
-function validCount(value) {
-  return /^\d+$/.test(String(value)) && Number.isSafeInteger(Number(value));
-}
-
-function validUrl(value, map = false) {
-  try {
-    const url = new URL(value.trim());
-    if (url.protocol !== "https:" || url.username || url.password) return false;
-    if (!map) return true;
-    if (url.port) return false;
-    if (url.hostname === "maps.google.com") return true;
-    if (url.hostname === "maps.app.goo.gl") return url.pathname.length > 1;
-    return ["google.com", "www.google.com"].includes(url.hostname)
-      && /^\/maps(?:\/|$)/.test(url.pathname);
-  } catch {
-    return false;
-  }
-}
-
-function validate(step, data) {
-  const { companyInfo: company, brandingFounder: founder,
-    servicesPortfolio: work, businessStats: stats,
-    reviewsTestimonials: feedback, contactDetails: contact } = data;
-
-  switch (step) {
-    case 0:
-      if (!company.companyName.trim() || company.companyName.trim().length > 100)
-        return "Enter a company name of up to 100 characters.";
-      if (!company.tagline.trim() || company.tagline.trim().length > 200)
-        return "Enter a tagline of up to 200 characters.";
-      if (!company.industry) return "Choose an industry.";
-      if (!company.aboutCompany.trim() || company.aboutCompany.trim().length > 3000)
-        return "Enter a company description of up to 3,000 characters.";
-      break;
-    case 1:
-      if (!founder.logo || !founder.founderPhoto)
-        return "Choose a logo and a founder photo.";
-      if (!founder.founderBio.trim() || founder.founderBio.trim().length > 2000)
-        return "Enter a founder biography of up to 2,000 characters.";
-      break;
-    case 2:
-      if (!work.services.length) return "Click Add Service to save at least one service.";
-      if (work.services.length > 30 || work.portfolio.length > 30 || work.gallery.length > 20)
-        return "Use up to 30 services, 30 projects and 20 gallery images.";
-      if ([...work.services, ...work.portfolio].some(item =>
-        !item.name?.trim() || !item.description?.trim()))
-        return "Each service and project needs a name and description.";
-      break;
-    case 3:
-      if (!validCount(stats.totalProjects) || !validCount(stats.totalClients))
-        return "Enter both statistics as whole numbers, including zero.";
-      break;
-    case 4:
-      if (feedback.reviews.length > 50) return "Add up to 50 reviews.";
-      if (feedback.reviews.some(r => !r.customerName?.trim() || !r.reviewText?.trim()))
-        return "Each review needs a customer name and comment.";
-      break;
-    case 5:
-      if (!/^\+?\d{10,15}$/.test(contact.phone.trim())) return "Check the phone number.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email.trim())) return "Check the email address.";
-      if (!contact.address.trim()) return "Enter the business address.";
-      if (!validUrl(contact.googleMapLink, true)) return "Enter a Google Maps link or use the business address.";
-      if ([contact.website, ...Object.values(contact.socialLinks || {})]
-        .some(value => value?.trim() && !validUrl(value)))
-        return "Website and social links must use HTTPS.";
-      break;
-  }
-  return "";
-}
-
-// Keep successful uploads for retries while this form remains open.
-async function uploadNewFiles(data, cache) {
-  const { logo, founderPhoto } = data.brandingFounder;
-  const gallery = data.servicesPortfolio.gallery;
-  const pending = file => file instanceof File && !cache.has(file);
-  const files = gallery.map(item => item.file).filter(pending);
-  const newLogo = pending(logo) ? logo : null;
-  const newPhoto = pending(founderPhoto) ? founderPhoto : null;
-
-  for (let i = 0; i < files.length || (i === 0 && (newLogo || newPhoto)); i += 5) {
-    const batch = files.slice(i, i + 5);
-    const images = await uploadBusinessImages({
-      logo: i === 0 ? newLogo : null,
-      founderPhoto: i === 0 ? newPhoto : null,
-      gallery: batch
-    });
-    if (i === 0 && newLogo && images.logoUrl) cache.set(newLogo, images.logoUrl);
-    if (i === 0 && newPhoto && images.founderPhotoUrl) cache.set(newPhoto, images.founderPhotoUrl);
-    batch.forEach((file, index) => {
-      if (images.galleryImages?.[index]) cache.set(file, images.galleryImages[index]);
-    });
-  }
-
-  function resolveImage(value) {
-    if (!(value instanceof File)) return value;
-    if (!cache.has(value)) throw new Error("An image did not upload. Please retry.");
-    return cache.get(value);
-  }
-
-  return {
-    ...data,
-    brandingFounder: {
-      ...data.brandingFounder,
-      logo: resolveImage(logo),
-      founderPhoto: resolveImage(founderPhoto)
-    },
-    servicesPortfolio: {
-      ...data.servicesPortfolio,
-      gallery: gallery.map(item => item.file
-        ? { id: item.id, url: resolveImage(item.file) }
-        : item)
-    }
-  };
-}
-
-function BusinessForm() {
-  const [params] = useSearchParams();
-  const id = params.get("id") ?? null;
-  return <ProfileEditor key={id ?? "create"} id={id} />;
-}
-
-function ProfileEditor({ id }) {
-  const navigate = useNavigate();
-  const [currentStep, setCurrentStep] = useState(0);
-  const [businessData, setBusinessData] = useState(emptyForm);
-  const [loading, setLoading] = useState(id !== null);
-  const [loadError, setLoadError] = useState("");
-  const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
-  const busy = useRef(false);
-  const uploads = useRef(new WeakMap());
-  const active = useRef(true);
-
-  useEffect(() => {
-    active.current = true;
-    let cancelled = false;
-    async function load() {
-      try {
-        if (!/^[a-f0-9]{24}$/i.test(id)) throw new Error("Invalid website ID.");
-        const result = await getBusinessById(id);
-        if (!cancelled) setBusinessData(mapAPIToBusiness(result.website));
-      } catch (err) {
-        if (!cancelled) setLoadError(err.message || "Unable to load profile.");
-      } finally {
-        if (!cancelled) setLoading(false);
+  const updateSection = (sectionName, fieldName, value) => {
+    setBusinessData((previousData) => ({
+      ...previousData,
+      [sectionName]: {
+        ...previousData[sectionName],
+        [fieldName]: value
       }
-    }
-    if (id !== null) load();
-    return () => { cancelled = true; active.current = false; };
-  }, [id]);
-
-  const updateSection = (section, field, value) => {
-    setError("");
-    setBusinessData(previous => ({
-      ...previous,
-      [section]: { ...previous[section], [field]: value }
     }));
   };
 
-  const previousStep = () => {
-    setError("");
-    setCurrentStep(step => Math.max(0, step - 1));
+  // Form validation
+  const validateCurrentStep = () => {
+    switch (currentStep) {
+      case 0:
+        if (!businessData.companyInfo.companyName.trim()) {
+          toast.error("Please enter your company name.");
+          return false;
+        }
+
+        if (!businessData.companyInfo.industry) {
+          toast.error("Please select your industry.");
+          return false;
+        }
+
+        return true;
+
+      case 1:
+        if (!businessData.brandingFounder.founderName.trim()) {
+          toast.error("Please enter the founder name.");
+          return false;
+        }
+
+        return true;
+
+      case 2:
+        if (
+          businessData.servicesPortfolio.services.length === 0
+        ) {
+          toast.error("Please add at least one service.");
+          return false;
+        }
+
+        return true;
+
+      case 3:
+        return true;
+
+      case 4:
+        if (
+          businessData.reviewsTestimonials.reviews.length === 0
+        ) {
+          toast.error("Please add at least one customer review.");
+          return false;
+        }
+
+        return true;
+
+      case 5: {
+        const { phone, email } = businessData.contactDetails;
+
+        if (!phone.trim()) {
+          toast.error("Please enter your phone number.");
+          return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          toast.error("Please enter a valid email address.");
+          return false;
+        }
+
+        return true;
+      }
+
+      default:
+        return true;
+    }
   };
 
   const nextStep = () => {
-    const message = validate(currentStep, businessData);
-    setError(message);
-    if (!message) setCurrentStep(step => Math.min(step + 1, sections.length - 1));
+    if (!validateCurrentStep()) return;
+
+    if (currentStep < sections.length - 1) {
+      setCurrentStep((previous) => previous + 1);
+    }
   };
 
-  const handleSubmit = async () => {
-    if (busy.current) return;
-    for (let i = 0; i < sections.length; i++) {
-      const message = validate(i, businessData);
-      if (message) {
-        setCurrentStep(i);
-        setError(message);
-        return;
-      }
+  const previousStep = () => {
+    if (currentStep > 0) {
+      setCurrentStep((previous) => previous - 1);
     }
-    busy.current = true;
-    setSaving(true);
-    setError("");
+  };
+
+  // Convert all uploaded images before saving.
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!validateCurrentStep()) return;
+
     try {
-      const ready = await uploadNewFiles(businessData, uploads.current);
-      if (!active.current) return;
-      const payload = mapBusinessToAPI(ready);
-      const result = id
-        ? await updateBusiness(id, payload)
-        : await createBusiness(payload);
-      if (!active.current) return;
-      if (!result.success || !result.website?.id) {
-        throw new Error("Save could not be confirmed. Check your dashboard before retrying.");
-      }
-      toast.success(id ? "Business profile updated." : "Business profile created.");
-      navigate(id ? "/dashboard" : "/templates?id=" + result.website.id, { replace: true });
-    } catch (err) {
-      if (!active.current) return;
-      const details = err.errors?.map(issue => [issue.field, issue.message].filter(Boolean).join(": ")).join(" ");
-      setError(details || err.message || "Unable to save the profile.");
-    } finally {
-      busy.current = false;
-      if (active.current) setSaving(false);
+      const branding = businessData.brandingFounder;
+      const servicesData = businessData.servicesPortfolio;
+
+      // Convert logo and founder photo.
+      const logo = branding.logo
+        ? await convertImageToBase64(branding.logo)
+        : null;
+
+      const founderPhoto = branding.founderPhoto
+        ? await convertImageToBase64(branding.founderPhoto)
+        : null;
+
+      // Convert all gallery images.
+      const gallery = await Promise.all(
+        (servicesData.gallery || []).map(async (image, index) => {
+          const file = image.file || image;
+
+          const imageUrl =
+            typeof image === "string"
+              ? image
+              : image.url && !image.file
+                ? image.url
+                : await convertImageToBase64(file);
+
+          return {
+            id: image.id || `gallery-${index}`,
+            url: imageUrl,
+            preview: imageUrl
+          };
+        })
+      );
+
+      const dataToSave = {
+        ...businessData,
+
+        brandingFounder: {
+          ...branding,
+          logo,
+          founderPhoto
+        },
+
+        servicesPortfolio: {
+          ...servicesData,
+          gallery
+        }
+      };
+
+      // Save the complete data in session storage.
+      sessionStorage.setItem(
+        "businessData",
+        JSON.stringify(dataToSave)
+      );
+
+      toast.success("Business information saved successfully!");
+
+      navigate("/templates");
+    } catch (error) {
+      console.error("Business save error:", error);
+
+      toast.error(
+        error.message ||
+        "Unable to save business information. Please try smaller images."
+      );
     }
   };
-
-  if (loading) return <p className="container py-5">Loading your business profile…</p>;
-  if (loadError) return (
-    <div className="container py-5">
-      <p role="alert">{loadError}</p>
-      <Link to="/dashboard">Back to dashboard</Link>
-    </div>
-  );
 
   return (
     <div className="business-form-container">
 
       <div className="business-form-header">
-        <h2>{id ? "Edit Business Details" : "Create Your Business Website"}</h2>
+        <h2>Create Your Business Website</h2>
         <p>
           Complete the six sections to build your business profile.
         </p>
@@ -343,7 +327,7 @@ function ProfileEditor({ id }) {
       </div>
 
       {/* Form content */}
-      <fieldset disabled={saving} className="business-form-card border-0">
+      <div className="business-form-card">
 
         <h3>{sections[currentStep]}</h3>
 
@@ -401,7 +385,6 @@ function ProfileEditor({ id }) {
           />
         )}
 
-        {error && <div className="alert alert-danger mt-3" role="alert">{error}</div>}
         {/* Navigation */}
         <div className="form-navigation">
 
@@ -428,12 +411,12 @@ function ProfileEditor({ id }) {
               className="btn btn-success"
               onClick={handleSubmit}
             >
-              {saving ? "Saving…" : id ? "Save Changes" : "Save and Choose Template"}
+              Submit Business Form
             </button>
           )}
 
         </div>
-      </fieldset>
+      </div>
     </div>
   );
 }

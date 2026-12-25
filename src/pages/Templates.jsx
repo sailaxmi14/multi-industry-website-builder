@@ -1,840 +1,852 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { toast } from "react-toastify";
 
-import api from "../services/api";
+// // import { useState } from "react";
 
-import {
-  getBusinessById
-} from "../services/businessService";
+// // import pricingPlans from "../data/pricingPlans";
+// // import industryThemes from "../data/industryThemes";
 
-import {
-  mapAPIToBusiness
-} from "../utils/businessMapper";
+// // import TemplateCard from "../components/templates/TemplateCard";
+// // import TemplatePreview from "../components/templates/TemplatePreview";
 
+// // import "../assets/styles/templates/templates.css";
+
+// // const getSavedBusiness = () => {
+// //   try {
+// //     const savedData = sessionStorage.getItem("businessData");
+// //     return savedData ? JSON.parse(savedData) : null;
+// //   } catch {
+// //     return null;
+// //   }
+// // };
+
+// // function Templates() {
+// //   const [business, setBusiness] = useState(getSavedBusiness);
+
+// //   const [industry, setIndustry] = useState(() => {
+// //     const savedIndustry = getSavedBusiness()?.companyInfo?.industry;
+
+// //     return industryThemes[savedIndustry]
+// //       ? savedIndustry
+// //       : "Healthcare";
+// //   });
+
+// //   const [selectedPlan, setSelectedPlan] = useState(null);
+// //   const [previewPlan, setPreviewPlan] = useState(null);
+// //   const [showCheckout, setShowCheckout] = useState(false);
+// //   const [paymentComplete, setPaymentComplete] = useState(false);
+
+// //   const theme = industryThemes[industry] || industryThemes.Other;
+
+// //   const handleIndustryChange = (event) => {
+// //     const selectedIndustry = event.target.value;
+
+// //     setIndustry(selectedIndustry);
+// //     setSelectedPlan(null);
+
+// //     if (business) {
+// //       const updatedBusiness = {
+// //         ...business,
+// //         companyInfo: {
+// //           ...business.companyInfo,
+// //           industry: selectedIndustry
+// //         }
+// //       };
+
+// //       setBusiness(updatedBusiness);
+
+// //       sessionStorage.setItem(
+// //         "businessData",
+// //         JSON.stringify(updatedBusiness)
+// //       );
+// //     }
+// //   };
+
+// //   const handleSelectPlan = (plan) => {
+// //     setSelectedPlan(plan);
+// //     setPaymentComplete(false);
+// //   };
+
+// //   const handleCheckout = () => {
+// //     if (selectedPlan) {
+// //       setShowCheckout(true);
+// //     }
+// //   };
+
+// //   const handleMockPayment = () => {
+// //     const checkoutDetails = {
+// //       planId: selectedPlan.id,
+// //       planName: selectedPlan.name,
+// //       amount: selectedPlan.price,
+// //       businessName:
+// //         business?.companyInfo?.companyName || "Your Business",
+// //       status: "demo-success",
+// //       date: new Date().toISOString()
+// //     };
+
+// //     sessionStorage.setItem(
+// //       "demoCheckout",
+// //       JSON.stringify(checkoutDetails)
+// //     );
+
+// //     setPaymentComplete(true);
+// //   };
+
+// //   const closeCheckout = () => {
+// //     setShowCheckout(false);
+// //     setPaymentComplete(false);
+// //   };
+
+// //   return (
+// //     <div className="container-fluid template-page py-5 px-4 px-lg-5">
+
+// //       {/* Page Heading */}
+// //       <div className="text-center mb-5">
+// //         <h1 className="fw-bold">
+// //           Choose Your Website Template
+// //         </h1>
+
+// //         <p className="text-muted">
+// //           Select your industry and choose a website package.
+// //         </p>
+// //       </div>
+
+// //       {/* Business Information */}
+// //       {business ? (
+// //         <div className="alert alert-info text-center">
+// //           <strong>Business:</strong>{" "}
+// //           {business.companyInfo?.companyName || "Your Business"}
+// //         </div>
+// //       ) : (
+// //         <div className="alert alert-warning text-center">
+// //           No business information found. Please complete the business form first.
+// //         </div>
+// //       )}
+
+// //       {/* Industry Selection */}
+// //       <div className="row justify-content-center mb-5">
+// //         <div className="col-md-6 col-lg-5">
+// //           <label
+// //             htmlFor="industry"
+// //             className="form-label fw-bold"
+// //           >
+// //             Select Your Industry
+// //           </label>
+
+// //           <select
+// //             id="industry"
+// //             className="form-select form-select-lg"
+// //             value={industry}
+// //             onChange={handleIndustryChange}
+// //           >
+// //             {Object.keys(industryThemes).map((industryName) => (
+// //               <option key={industryName} value={industryName}>
+// //                 {industryThemes[industryName].icon} {industryName}
+// //               </option>
+// //             ))}
+// //           </select>
+// //         </div>
+// //       </div>
+
+// //       {/* Industry Theme */}
+// //       <div
+// //         className="text-center rounded-4 p-4 mb-5"
+// //         style={{
+// //           background: theme.heroGradient,
+// //           color: "#ffffff"
+// //         }}
+// //       >
+// //         <h2>
+// //           {theme.icon} {theme.name}
+// //         </h2>
+
+// //         <h4>{theme.heroTitle}</h4>
+
+// //         <p className="mb-0">
+// //           {theme.heroDescription}
+// //         </p>
+// //       </div>
+
+// //       {/* Four Pricing Plans */}
+// //       <div className="row g-4 template-gallery">
+// //         {pricingPlans.map((plan) => (
+// //           <div
+// //             className="col-12 col-sm-6 col-xl-3"
+// //             key={plan.id}
+// //           >
+// //             <TemplateCard
+// //               plan={plan}
+// //               theme={theme}
+// //               isSelected={selectedPlan?.id === plan.id}
+// //               onPreview={() => setPreviewPlan(plan)}
+// //               onSelect={() => handleSelectPlan(plan)}
+// //             />
+// //           </div>
+// //         ))}
+// //       </div>
+
+// //       {/* Selected Plan */}
+// //       {selectedPlan && (
+// //         <div className="card shadow-sm mt-5">
+// //           <div className="card-body text-center p-4">
+// //             <h4>{selectedPlan.name} Plan Selected</h4>
+
+// //             <h3 className="my-3">
+// //               ₹{Number(selectedPlan.price).toLocaleString("en-IN")}
+// //             </h3>
+
+// //             <button
+// //               className="btn btn-primary me-2"
+// //               onClick={handleCheckout}
+// //             >
+// //               Continue to Checkout
+// //             </button>
+
+// //             <button
+// //               className="btn btn-outline-secondary"
+// //               onClick={() => setSelectedPlan(null)}
+// //             >
+// //               Cancel
+// //             </button>
+// //           </div>
+// //         </div>
+// //       )}
+
+// //       {/* Template Preview */}
+// //       {previewPlan && (
+// //         <TemplatePreview
+// //           plan={previewPlan}
+// //           theme={theme}
+// //           business={business}
+// //           onClose={() => setPreviewPlan(null)}
+// //         />
+// //       )}
+
+// //       {/* Demo Checkout */}
+// //       {showCheckout && selectedPlan && (
+// //         <div
+// //           className="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center"
+// //           style={{
+// //             backgroundColor: "rgba(0,0,0,0.65)",
+// //             zIndex: 2000,
+// //             padding: "15px"
+// //           }}
+// //         >
+// //           <div
+// //             className="card shadow-lg"
+// //             style={{
+// //               width: "100%",
+// //               maxWidth: "480px",
+// //               borderRadius: "15px"
+// //             }}
+// //           >
+// //             <div className="card-body p-4">
+
+// //               {paymentComplete ? (
+// //                 <div className="text-center">
+// //                   <div className="display-3 text-success">
+// //                     ✓
+// //                   </div>
+
+// //                   <h3 className="text-success">
+// //                     Demo Checkout Successful!
+// //                   </h3>
+
+// //                   <p className="text-muted">
+// //                     Your demo checkout has been recorded locally.
+// //                     No real payment was made.
+// //                   </p>
+
+// //                   <button
+// //                     className="btn btn-success mt-3"
+// //                     onClick={closeCheckout}
+// //                   >
+// //                     Finish
+// //                   </button>
+// //                 </div>
+// //               ) : (
+// //                 <>
+// //                   <div className="d-flex justify-content-between align-items-center">
+// //                     <h4>Checkout</h4>
+
+// //                     <button
+// //                       className="btn-close"
+// //                       onClick={closeCheckout}
+// //                       aria-label="Close checkout"
+// //                     />
+// //                   </div>
+
+// //                   <hr />
+
+// //                   <p>
+// //                     <strong>Business:</strong>{" "}
+// //                     {business?.companyInfo?.companyName || "Your Business"}
+// //                   </p>
+
+// //                   <p>
+// //                     <strong>Selected Plan:</strong>{" "}
+// //                     {selectedPlan.name}
+// //                   </p>
+
+// //                   <h3 className="text-primary my-3">
+// //                     ₹{Number(selectedPlan.price).toLocaleString("en-IN")}
+// //                   </h3>
+
+// //                   <div className="alert alert-warning">
+// //                     This is a demonstration checkout. No actual payment
+// //                     will be collected.
+// //                   </div>
+
+// //                   <button
+// //                     className="btn btn-primary w-100"
+// //                     onClick={handleMockPayment}
+// //                   >
+// //                     Confirm Demo Checkout
+// //                   </button>
+
+// //                   <button
+// //                     className="btn btn-outline-secondary w-100 mt-2"
+// //                     onClick={closeCheckout}
+// //                   >
+// //                     Cancel
+// //                   </button>
+// //                 </>
+// //               )}
+// //             </div>
+// //           </div>
+// //         </div>
+// //       )}
+// //     </div>
+// //   );
+// // }
+
+// // export default Templates;
+
+// import { useState } from "react";
+// import pricingPlans from "../data/pricingPlans";
+// import industryThemes from "../data/industryThemes";
+
+// import TemplateCard from "../components/templates/TemplateCard";
+// import TemplatePreview from "../components/templates/TemplatePreview";
+
+// import "../assets/styles/templates/templates.css";
+
+// const getSavedBusiness = () => {
+//   try {
+//     const saved = sessionStorage.getItem("businessData");
+//     return saved ? JSON.parse(saved) : null;
+//   } catch {
+//     return null;
+//   }
+// };
+
+// function Templates() {
+//   const [business, setBusiness] = useState(getSavedBusiness);
+
+//   const [industry, setIndustry] = useState(() => {
+//     const savedIndustry = getSavedBusiness()?.companyInfo?.industry;
+//     return industryThemes[savedIndustry] ? savedIndustry : "Healthcare";
+//   });
+
+//   const [selectedPlan, setSelectedPlan] = useState(null);
+//   const [previewPlan, setPreviewPlan] = useState(null);
+//   const [showCheckout, setShowCheckout] = useState(false);
+//   const [paymentComplete, setPaymentComplete] = useState(false);
+
+//   const theme = industryThemes[industry] || industryThemes.Other || Object.values(industryThemes)[0];
+
+//   const handleIndustryChange = (industryName) => {
+//     setIndustry(industryName);
+//     setSelectedPlan(null);
+
+//     if (business) {
+//       const updatedBusiness = {
+//         ...business,
+//         companyInfo: {
+//           ...business.companyInfo,
+//           industry: industryName
+//         }
+//       };
+
+//       setBusiness(updatedBusiness);
+//       sessionStorage.setItem("businessData", JSON.stringify(updatedBusiness));
+//     }
+//   };
+
+//   const handleSelectPlan = (plan) => {
+//     setSelectedPlan(plan);
+//     setPaymentComplete(false);
+//   };
+
+//   const handleCheckout = () => {
+//     if (selectedPlan) setShowCheckout(true);
+//   };
+
+//   const handleMockPayment = () => {
+//     const checkoutDetails = {
+//       planId: selectedPlan.id,
+//       planName: selectedPlan.name,
+//       amount: selectedPlan.price,
+//       businessName: business?.companyInfo?.companyName || "Your Business",
+//       status: "demo-success",
+//       date: new Date().toISOString()
+//     };
+
+//     sessionStorage.setItem("demoCheckout", JSON.stringify(checkoutDetails));
+//     setPaymentComplete(true);
+//   };
+
+//   const closeCheckout = () => {
+//     setShowCheckout(false);
+//     setPaymentComplete(false);
+//   };
+
+//   return (
+//     <main className="templates-page">
+//       <section className="templates-heading">
+//         <div className="templates-eyebrow">
+//           <span className="eyebrow-dot" />
+//           WEBSITE BUILDER / TEMPLATES
+//         </div>
+
+//         <div className="templates-heading-row">
+//           <div>
+//             <h1>Choose a design that<br />makes your business stand out.</h1>
+//             <p>
+//               Explore our website packages. Preview each design and choose
+//               the right fit for your business.
+//             </p>
+//           </div>
+
+//           <div className="template-step-indicator">
+//             <span className="step-number">02</span>
+//             <span>
+//               <strong>Choose your design</strong>
+//               <small>Step 2 of 3</small>
+//             </span>
+//           </div>
+//         </div>
+//       </section>
+
+//       {business && (
+//         <div className="template-business-strip">
+//           <div className="business-strip-icon">
+//             <i className="bi bi-building" />
+//           </div>
+//           <div>
+//             <small>CREATING WEBSITE FOR</small>
+//             <strong>{business.companyInfo?.companyName || "Your Business"}</strong>
+//           </div>
+//           <span className="business-ready">
+//             <i className="bi bi-check-circle-fill" /> Details added
+//           </span>
+//         </div>
+//       )}
+
+//       {!business && (
+//         <div className="template-notice">
+//           <i className="bi bi-info-circle" />
+//           Complete your business form first to personalize your website preview.
+//         </div>
+//       )}
+
+//       <section className="industry-section">
+//         <div className="section-heading">
+//           <div>
+//             <span className="section-kicker">PERSONALIZE YOUR DESIGN</span>
+//             <h2>What's your industry?</h2>
+//           </div>
+//           <span className="industry-hint">Choose an industry to update the previews</span>
+//         </div>
+
+//         <div className="industry-options">
+//           {Object.keys(industryThemes).map((industryName) => {
+//             const item = industryThemes[industryName];
+//             const active = industry === industryName;
+
+//             return (
+//               <button
+//                 type="button"
+//                 key={industryName}
+//                 className={`industry-option ${active ? "active" : ""}`}
+//                 onClick={() => handleIndustryChange(industryName)}
+//                 style={active ? { "--industry-color": item.primaryColor } : {}}
+//               >
+//                 <span className="industry-option-icon">{item.icon}</span>
+//                 <span>{industryName}</span>
+//                 {active && <i className="bi bi-check-circle-fill" />}
+//               </button>
+//             );
+//           })}
+//         </div>
+//       </section>
+
+//       <section className="plans-section">
+//         <div className="section-heading plans-heading">
+//           <div>
+//             <span className="section-kicker">OUR WEBSITE PACKAGES</span>
+//             <h2>Find the right plan for you</h2>
+//             <p>Every plan gives you a professional, industry-focused website.</p>
+//           </div>
+//           <div className="plans-count">
+//             <i className="bi bi-grid-3x3-gap-fill" />
+//             4 packages
+//           </div>
+//         </div>
+
+//         <div className="plans-grid">
+//           {pricingPlans.map((plan) => (
+//             <TemplateCard
+//               key={plan.id}
+//               plan={plan}
+//               theme={theme}
+//               isSelected={selectedPlan?.id === plan.id}
+//               onPreview={() => setPreviewPlan(plan)}
+//               onSelect={() => handleSelectPlan(plan)}
+//             />
+//           ))}
+//         </div>
+//       </section>
+
+//       {selectedPlan && (
+//         <section className="selected-plan-bar">
+//           <div className="selected-plan-info">
+//             <span className="selected-check">
+//               <i className="bi bi-check-lg" />
+//             </span>
+//             <div>
+//               <small>YOUR SELECTED PACKAGE</small>
+//               <strong>{selectedPlan.name} Website</strong>
+//             </div>
+//           </div>
+
+//           <div className="selected-plan-price">
+//             ₹{Number(selectedPlan.price).toLocaleString("en-IN")}
+//           </div>
+
+//           <button className="checkout-button" onClick={handleCheckout}>
+//             Continue to checkout <i className="bi bi-arrow-right" />
+//           </button>
+
+//           <button
+//             className="clear-selection"
+//             onClick={() => setSelectedPlan(null)}
+//             aria-label="Clear selected plan"
+//           >
+//             <i className="bi bi-x-lg" />
+//           </button>
+//         </section>
+//       )}
+
+//       {previewPlan && (
+//         <TemplatePreview
+//           plan={previewPlan}
+//           theme={theme}
+//           business={business}
+//           onClose={() => setPreviewPlan(null)}
+//         />
+//       )}
+
+//       {showCheckout && selectedPlan && (
+//         <div className="checkout-overlay">
+//           <div className="checkout-dialog">
+//             {paymentComplete ? (
+//               <div className="checkout-success">
+//                 <div className="success-icon">
+//                   <i className="bi bi-check-lg" />
+//                 </div>
+//                 <span className="section-kicker">DEMO CHECKOUT</span>
+//                 <h2>Checkout successful!</h2>
+//                 <p>
+//                   Your demo checkout has been recorded locally.
+//                   No real payment was made.
+//                 </p>
+//                 <button className="checkout-button" onClick={closeCheckout}>
+//                   Finish <i className="bi bi-arrow-right" />
+//                 </button>
+//               </div>
+//             ) : (
+//               <>
+//                 <div className="checkout-dialog-heading">
+//                   <div>
+//                     <span className="section-kicker">SECURE CHECKOUT DEMO</span>
+//                     <h2>Review your package</h2>
+//                   </div>
+//                   <button onClick={closeCheckout} aria-label="Close checkout">
+//                     <i className="bi bi-x-lg" />
+//                   </button>
+//                 </div>
+
+//                 <div className="checkout-summary">
+//                   <div>
+//                     <small>BUSINESS</small>
+//                     <strong>{business?.companyInfo?.companyName || "Your Business"}</strong>
+//                   </div>
+//                   <div>
+//                     <small>PACKAGE</small>
+//                     <strong>{selectedPlan.name}</strong>
+//                   </div>
+//                   <div className="checkout-total">
+//                     <small>TOTAL</small>
+//                     <strong>₹{Number(selectedPlan.price).toLocaleString("en-IN")}</strong>
+//                   </div>
+//                 </div>
+
+//                 <div className="checkout-demo-note">
+//                   <i className="bi bi-info-circle" />
+//                   This is a demonstration checkout. No actual payment will be collected.
+//                 </div>
+
+//                 <button className="checkout-button checkout-full" onClick={handleMockPayment}>
+//                   Confirm demo checkout <i className="bi bi-arrow-right" />
+//                 </button>
+//                 <button className="checkout-cancel" onClick={closeCheckout}>
+//                   Cancel
+//                 </button>
+//               </>
+//             )}
+//           </div>
+//         </div>
+//       )}
+//     </main>
+//   );
+// }
+
+// export default Templates;
+
+import { useState } from "react";
 import pricingPlans from "../data/pricingPlans";
 import industryThemes from "../data/industryThemes";
 
-import TemplateCard from
-  "../components/templates/TemplateCard";
-
-import TemplatePreview from
-  "../components/templates/TemplatePreview";
-
+import TemplateCard from "../components/templates/TemplateCard";
+import TemplatePreview from "../components/templates/TemplatePreview";
+import templateDesigns from "../data/templateDesigns";
 import "../assets/styles/templates/templates.css";
 
-// Format Indian currency
-const formatPrice = (amount) => {
-  return "₹" + Number(amount).toLocaleString("en-IN");
+const getSavedBusiness = () => {
+  try {
+    const saved = sessionStorage.getItem("businessData");
+    return saved ? JSON.parse(saved) : null;
+  } catch {
+    return null;
+  }
 };
 
-// Website preview popup
-function PreviewWindow({
-  plan,
-  theme,
-  business,
-  onClose
-}) {
-  const modal = useRef(null);
-
-  useEffect(() => {
-    const element = modal.current;
-    const previousOverflow = document.body.style.overflow;
-
-    element.showModal();
-
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      element.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, []);
-
-  return (
-    <dialog
-      ref={modal}
-      className="site-plan-preview"
-      aria-label={`${plan.name} website preview`}
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-    >
-      <TemplatePreview
-        plan={plan}
-        theme={theme}
-        business={business}
-        onClose={onClose}
-      />
-    </dialog>
-  );
-}
-
-// Payment success and published website
-function PublishedWebsite({ website, payment: initialPayment }) {
-  const [receipt, setReceipt] = useState(null);
-  const [error, setError] = useState("");
-  const [retry, setRetry] = useState(0);
-  const id = website.id;
-  const fresh = Boolean(initialPayment?.transactionId);
-  const payment = fresh ? initialPayment : receipt;
-
-  useEffect(() => {
-    if (fresh || !id) return;
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    async function loadReceipt() {
-      try {
-        const { data } = await api.get("/orders/website/" + id, { signal });
-        if (signal.aborted) return;
-        const saved = data.payment;
-        if (!data.success || saved?.paymentStatus !== "Success" ||
-            !saved.transactionId || !Number.isFinite(saved.amount)) {
-          setError("The payment receipt is incomplete.");
-          return;
-        }
-        setReceipt(saved);
-      } catch (err) {
-        if (!signal.aborted) {
-          setError(err.response?.data?.message || "Could not load payment details.");
-        }
-      }
-    }
-
-    loadReceipt();
-    return () => controller.abort();
-  }, [id, fresh, retry]);
-
-  const publicUrl =
-    website.slug && website.isPublished
-      ? `${window.location.origin}/site/${encodeURIComponent(
-          website.slug
-        )}`
-      : "";
-
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(publicUrl);
-
-      toast.success("Website link copied successfully!");
-    } catch {
-      toast.error("Please copy the website link manually.");
-    }
-  };
-
-  return (
-    <div className="container py-5">
-      <div
-        className="card shadow border-0 mx-auto"
-        style={{ maxWidth: "700px" }}
-      >
-        <div className="card-body text-center p-5">
-
-          <div className="display-3 text-success mb-3">
-            ✓
-          </div>
-
-          <h2 className="text-success fw-bold">
-            {initialPayment
-              ? "Simulated Payment Successful!"
-              : "Payment Already Completed"}
-          </h2>
-
-          <h4 className="mt-4">
-            {website.companyName}
-          </h4>
-
-          <p>
-            <strong>Selected Plan: </strong>
-            {website.selectedPlan}
-          </p>
-
-      {!payment && (error || !id ? (
-        <div className="alert alert-warning" role="alert">
-          {error || "Missing website ID."} No further payment is needed.
-          {id && <button type="button" className="btn btn-link" onClick={() => {
-            setError("");
-            setRetry(n => n + 1);
-          }}>Retry receipt</button>}
-        </div>
-      ) : <p role="status">Loading payment details…</p>)}
-          {payment && (
-            <>
-              <h3 className="text-primary">
-                {formatPrice(payment.amount)}
-              </h3>
-
-              <p className="text-break">
-                <strong>Transaction ID: </strong>
-                {payment.transactionId}
-              </p>
-
-              <p className="text-muted">
-                This is a simulated payment.
-                No real money was collected.
-              </p>
-            </>
-          )}
-
-          {publicUrl ? (
-            <>
-              <div className="alert alert-success mt-4">
-                Your website has been published successfully!
-              </div>
-
-              <p className="fw-bold">
-                Your Website URL
-              </p>
-
-              <a
-                href={publicUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-break"
-              >
-                {publicUrl}
-              </a>
-
-              <div className="d-flex flex-wrap justify-content-center gap-2 mt-4">
-
-                <a
-                  href={publicUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-success"
-                >
-                  View Website
-                </a>
-
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={copyLink}
-                >
-                  Copy Link
-                </button>
-
-              </div>
-            </>
-          ) : (
-            <p>
-              Your website has not been published yet.
-            </p>
-          )}
-
-          <Link
-            to="/dashboard"
-            className="btn btn-outline-secondary mt-4"
-          >
-            Back to Dashboard
-          </Link>
-
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Main templates page
 function Templates() {
-  const [searchParams] = useSearchParams();
+  const [business, setBusiness] = useState(getSavedBusiness);
 
-  const businessId = searchParams.get("id");
-
-  if (
-    !businessId ||
-    !/^[a-fA-F0-9]{24}$/.test(businessId)
-  ) {
-    return (
-      <div className="container text-center py-5">
-
-        <h2>Choose a Business First</h2>
-
-        <p className="text-muted">
-          Please select a business profile from your dashboard.
-        </p>
-
-        <Link
-          to="/dashboard"
-          className="btn btn-primary me-2"
-        >
-          Dashboard
-        </Link>
-
-        <Link
-          to="/business-form"
-          className="btn btn-outline-primary"
-        >
-          Create Website
-        </Link>
-
-      </div>
-    );
-  }
-
-  return (
-    <PlanPicker
-      key={businessId}
-      businessId={businessId}
-    />
-  );
-}
-
-function PlanPicker({ businessId }) {
-  const [business, setBusiness] = useState(null);
-  const [theme, setTheme] = useState(null);
-  const [plans, setPlans] = useState([]);
-
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [industry, setIndustry] = useState(() => {
+    const savedIndustry = getSavedBusiness()?.companyInfo?.industry;
+    return industryThemes[savedIndustry] ? savedIndustry : "Healthcare";
+  });
 
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [previewPlan, setPreviewPlan] = useState(null);
-
   const [showCheckout, setShowCheckout] = useState(false);
-  const [processing, setProcessing] = useState(false);
-  const [paymentResult, setPaymentResult] = useState(null);
+  const [paymentComplete, setPaymentComplete] = useState(false);
 
-  const paymentLock = useRef(false);
-  const checkoutDialog = useRef(null);
+  const theme = industryThemes[industry] || industryThemes.Other || Object.values(industryThemes)[0];
 
-  // Retrieve business details from MongoDB
-  useEffect(() => {
-    let active = true;
+  const handleIndustryChange = (selectedIndustry) => {
+    if (!industryThemes[selectedIndustry]) return;
 
-    const fetchBusinessDetails = async () => {
+    setIndustry(selectedIndustry);
+    setSelectedPlan(null);
+
+    if (business) {
+      const updatedBusiness = {
+        ...business,
+        companyInfo: {
+          ...(business.companyInfo || {}),
+          industry: selectedIndustry
+        }
+      };
+
+      setBusiness(updatedBusiness);
       try {
-        setLoading(true);
-        setError("");
-
-        const response = await getBusinessById(businessId);
-
-        if (!response.success || !response.website) {
-          throw new Error("Business profile not found.");
-        }
-
-        const website = response.website;
-
-        if (!active) return;
-
-        // Prevent duplicate payment
-        if (website.isPaid) {
-          setPaymentResult({
-            website
-          });
-
-          return;
-        }
-
-        // Convert backend data into frontend format
-        const mappedBusiness = mapAPIToBusiness(website);
-
-        const industry =
-          mappedBusiness.companyInfo.industry;
-
-        const frontendTheme = industryThemes[industry];
-
-        if (!frontendTheme) {
-          throw new Error(
-            "Selected industry theme is unavailable."
-          );
-        }
-
-        // Retrieve pricing and industry theme
-        const [pricingResponse, themeResponse] =
-          await Promise.all([
-            api.get("/pricing"),
-
-            api.get(
-              `/themes/${encodeURIComponent(
-                website.industry
-              )}`
-            )
-          ]);
-
-        const backendPlans = pricingResponse.data.plans;
-
-        const backendTheme = themeResponse.data.theme;
-
-        if (!Array.isArray(backendPlans)) {
-          throw new Error("Unable to retrieve pricing plans.");
-        }
-
-        if (!backendTheme) {
-          throw new Error("Unable to retrieve industry theme.");
-        }
-
-        // Combine frontend design with backend pricing
-        const updatedPlans = pricingPlans.map(
-          (frontendPlan) => {
-            const backendPlan = backendPlans.find(
-              (plan) => plan.name === frontendPlan.name
-            );
-
-            if (
-              !backendPlan ||
-              !Number.isFinite(backendPlan.price) ||
-              !Array.isArray(backendPlan.features)
-            ) {
-              throw new Error(
-                "Pricing information is incomplete."
-              );
-            }
-
-            return {
-              ...frontendPlan,
-              ...backendPlan,
-              id: frontendPlan.id
-            };
-          }
-        );
-
-        // Combine frontend and backend theme information
-        const updatedTheme = {
-          ...frontendTheme,
-          ...backendTheme,
-          name: industry
-        };
-
-        if (active) {
-          setBusiness(mappedBusiness);
-          setTheme(updatedTheme);
-          setPlans(updatedPlans);
-        }
-
+        sessionStorage.setItem("businessData", JSON.stringify(updatedBusiness));
       } catch (error) {
-        if (active) {
-          setError(
-            error.response?.data?.message ||
-            error.message ||
-            "Unable to retrieve business information."
-          );
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
+        console.warn("Could not save business information in this browser.", error);
       }
-    };
-
-    fetchBusinessDetails();
-
-    return () => {
-      active = false;
-    };
-  }, [businessId]);
-
-  // Open checkout popup
-  useEffect(() => {
-    if (
-      showCheckout &&
-      checkoutDialog.current &&
-      !checkoutDialog.current.open
-    ) {
-      checkoutDialog.current.showModal();
     }
-  }, [showCheckout]);
+  };
 
-  // Select pricing plan
   const handleSelectPlan = (plan) => {
     setSelectedPlan(plan);
-
-    toast.success(`${plan.name} plan selected.`);
+    setPaymentComplete(false);
   };
 
-  // Open payment confirmation
-  const handleCheckout = () => {
-    if (!selectedPlan) {
-      toast.error("Please select a pricing plan.");
-      return;
-    }
+  const handleMockPayment = () => {
+    if (!selectedPlan) return;
 
-    setShowCheckout(true);
+    sessionStorage.setItem(
+      "demoCheckout",
+      JSON.stringify({
+        planId: selectedPlan.id,
+        planName: selectedPlan.name,
+        amount: selectedPlan.price,
+        businessName:
+          business?.companyInfo?.companyName || "Your Business",
+        status: "demo-success",
+        date: new Date().toISOString()
+      })
+    );
+
+    setPaymentComplete(true);
   };
 
-  // Complete simulated payment using backend API
-  const handleMockPayment = async () => {
-    if (paymentLock.current || !selectedPlan) {
-      return;
-    }
-
-    paymentLock.current = true;
-    setProcessing(true);
-
-    try {
-      const response = await api.post(
-        "/orders/checkout",
-        {
-          businessProfileId: businessId,
-          planName: selectedPlan.name
-        }
-      );
-
-      const result = response.data;
-
-      if (
-        !result.success ||
-        result.payment?.paymentStatus !== "Success" ||
-        !result.website?.isPaid ||
-        !result.website?.isPublished ||
-        !result.website?.slug
-      ) {
-        throw new Error(
-          "Payment confirmation was unsuccessful."
-        );
-      }
-
-      setPaymentResult(result);
-
-      toast.success(
-        "Payment successful and website published!"
-      );
-
-    } catch (error) {
-      const status = error.response?.status;
-
-      // Verify payment status before allowing another attempt
-      if (!status || status === 409 || status >= 500) {
-        try {
-          const response =
-            await getBusinessById(businessId);
-
-          if (response.website?.isPaid) {
-            setPaymentResult({
-              website: response.website
-            });
-
-            return;
-          }
-        } catch {
-          setError(
-            "Unable to confirm payment status. Please check your dashboard."
-          );
-
-          return;
-        }
-      }
-
-      toast.error(
-        error.response?.data?.message ||
-        error.message ||
-        "Unable to complete payment."
-      );
-
-    } finally {
-      setProcessing(false);
-      setShowCheckout(false);
-
-      paymentLock.current = false;
-    }
+  const closeCheckout = () => {
+    setShowCheckout(false);
+    setPaymentComplete(false);
   };
-
-  // Payment success page
-  if (paymentResult) {
-    return (
-      <PublishedWebsite
-        key={businessId}
-        website={paymentResult.website}
-        payment={paymentResult.payment}
-      />
-    );
-  }
-
-  // Loading state
-  if (loading) {
-    return (
-      <div className="container text-center py-5">
-
-        <div
-          className="spinner-border text-primary"
-          role="status"
-        >
-          <span className="visually-hidden">
-            Loading...
-          </span>
-        </div>
-
-        <p className="mt-3">
-          Loading your business and templates...
-        </p>
-
-      </div>
-    );
-  }
-
-  // Error state
-  if (error || !business || !theme) {
-    return (
-      <div className="container text-center py-5">
-
-        <div className="alert alert-danger">
-          {error || "Business information is unavailable."}
-        </div>
-
-        <Link
-          to="/dashboard"
-          className="btn btn-primary"
-        >
-          Back to Dashboard
-        </Link>
-
-      </div>
-    );
-  }
 
   return (
-    <div className="container py-5">
+    <main className="templates-page">
+      <section className="templates-heading">
+        <span className="templates-eyebrow">
+          <i className="eyebrow-dot" />
+          WEBSITE BUILDER / DESIGN COLLECTION
+        </span>
 
-      {/* Responsive template card and preview styles */}
-      <style>
-        {`
-          .site-plan-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
-            align-items: stretch;
-          }
-
-          .site-plan-grid > * {
-            width: 100% !important;
-            max-width: 100% !important;
-            min-width: 0;
-            margin: 0 !important;
-          }
-
-          .site-plan-grid .template-card {
-            width: 100%;
-            height: 100%;
-            border-radius: 15px;
-            background: #ffffff;
-            transition: transform 0.25s ease,
-                        box-shadow 0.25s ease;
-          }
-
-          .site-plan-grid .template-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-          }
-
-          .site-plan-grid .selected-template {
-            box-shadow: 0 0 0 3px #198754;
-          }
-
-          .site-plan-grid .template-icon {
-            font-size: 36px;
-            margin-bottom: 10px;
-          }
-
-          .site-plan-grid h3 {
-            white-space: nowrap;
-            font-size: 28px;
-          }
-
-          .site-plan-grid h4 {
-            font-size: 21px;
-          }
-
-          .site-plan-grid .template-feature-list li {
-            display: flex;
-            align-items: flex-start;
-            font-size: 15px;
-          }
-
-          .site-plan-grid .card-body {
-            padding: 20px;
-          }
-
-          .site-plan-preview {
-            margin: auto;
-            padding: 0;
-            width: min(96vw, 1400px);
-            max-width: 96vw;
-            max-height: 92dvh;
-            border: none;
-            border-radius: 15px;
-            overflow: hidden;
-          }
-
-          .site-plan-preview::backdrop {
-            background: rgba(0,0,0,0.7);
-          }
-
-          .site-plan-preview .template-preview-modal {
-            display: flex;
-            flex-direction: column;
-            max-height: 92dvh;
-          }
-
-          .site-plan-preview .template-preview-content {
-            min-height: 0;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-          }
-
-          .checkout-dialog {
-            width: min(480px, 92vw);
-            margin: auto;
-            border: none;
-            border-radius: 15px;
-            padding: 30px;
-          }
-
-          .checkout-dialog::backdrop {
-            background: rgba(0,0,0,0.65);
-          }
-
-          @media (max-width: 1199px) {
-            .site-plan-grid {
-              grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-          }
-
-          @media (max-width: 639px) {
-            .site-plan-grid {
-              grid-template-columns: 1fr;
-            }
-
-            .site-plan-grid .card-body {
-              padding: 16px;
-            }
-          }
-        `}
-      </style>
-
-      {/* Page Header */}
-      <div className="text-center mb-4">
-
-        <h1 className="fw-bold">
-          Choose Your Website Template
-        </h1>
-
-        <p className="text-muted">
-          Preview and select the perfect website package
-          for your business.
-        </p>
-
-      </div>
-
-      {/* Saved Business Information */}
-      <div className="card shadow-sm border-0 mb-4">
-
-        <div className="card-body text-center p-4">
-
-          {business.brandingFounder.logo && (
-            <img
-              src={business.brandingFounder.logo}
-              alt="Company logo"
-              className="mb-3"
-              style={{
-                width: "100px",
-                height: "100px",
-                objectFit: "contain"
-              }}
-            />
-          )}
-
-          <h3 className="fw-bold">
-            {business.companyInfo.companyName}
-          </h3>
-
-          <p className="text-muted">
-            {business.companyInfo.tagline}
-          </p>
-
-          <p>
-            <strong>Industry: </strong>
-            {business.companyInfo.industry}
-          </p>
-
-          <Link
-            to={`/business-form?id=${businessId}`}
-            className="btn btn-outline-primary btn-sm"
-          >
-            Edit Business Details
-          </Link>
-
-        </div>
-
-      </div>
-
-      {/* Industry Theme Banner */}
-      <div
-        className="text-center rounded p-4 mb-5"
-        style={{
-          background:
-            theme.heroGradient || theme.primaryColor,
-          color: "#ffffff"
-        }}
-      >
-
-        <h2>
-          {theme.icon} {theme.name}
-        </h2>
-
-        <h4>{theme.heroTitle}</h4>
-
-        <p className="mb-0">
-          {theme.heroDescription}
-        </p>
-
-      </div>
-
-      {/* Four Pricing Templates */}
-      <div className="site-plan-grid">
-
-        {plans.map((plan) => (
-          <TemplateCard
-            key={plan.id}
-            plan={plan}
-            theme={theme}
-            isSelected={selectedPlan?.id === plan.id}
-            onPreview={() => setPreviewPlan(plan)}
-            onSelect={() => handleSelectPlan(plan)}
-          />
-        ))}
-
-      </div>
-
-      {/* Selected Pricing Plan */}
-      {selectedPlan && (
-        <div className="card shadow-sm mt-4">
-
-          <div className="card-body text-center p-4">
-
-            <h4 className="fw-bold">
-              {selectedPlan.name} Plan Selected
-            </h4>
-
-            <h3 className="my-3 text-primary">
-              {formatPrice(selectedPlan.price)}
-            </h3>
-
-            <button
-              type="button"
-              className="btn btn-primary m-1"
-              onClick={handleCheckout}
-            >
-              Continue to Checkout
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-outline-secondary m-1"
-              onClick={() => setSelectedPlan(null)}
-            >
-              Cancel
-            </button>
-
+        <div className="templates-heading-row">
+          <div>
+            <h1>Find your website style.</h1>
+            <p>
+              Choose an industry and explore four website packages.
+              Preview each design before selecting your plan.
+            </p>
           </div>
 
+          <div className="template-step-indicator">
+            <span className="step-number">02</span>
+            <span>
+              <strong>Choose your design</strong>
+              <small>One more step towards your website</small>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {business ? (
+        <div className="template-business-strip">
+          <div className="business-strip-icon">✦</div>
+          <div>
+            <small>YOUR BUSINESS</small>
+            <strong>
+              {business.companyInfo?.companyName || "Your Business"}
+            </strong>
+          </div>
+          <span className="business-ready">
+            <i>●</i> Information loaded
+          </span>
+        </div>
+      ) : (
+        <div className="template-notice">
+          Please complete your business information to personalize your
+          website.
         </div>
       )}
 
-      {/* Website Preview Popup */}
+      <section className="industry-section">
+        <div className="section-heading">
+          <div>
+            <span className="section-kicker">01 / INDUSTRY</span>
+            <h2>What does your business do?</h2>
+          </div>
+          <span className="industry-hint">
+            Select an industry to customize your designs
+          </span>
+        </div>
+
+        <div className="industry-options">
+          {Object.keys(industryThemes).map((name) => {
+            const selected = industry === name;
+
+            return (
+              <button
+                type="button"
+                key={name}
+                className={`industry-option ${selected ? "active" : ""}`}
+                style={{
+                  "--industry-color":
+                    industryThemes[name].primaryColor || "#6259d9"
+                }}
+                onClick={() => handleIndustryChange(name)}
+              >
+                <span className="industry-option-icon">
+                  {industryThemes[name].icon}
+                </span>
+                <span>{name}</span>
+                {selected && <i>✓</i>}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="plans-section">
+        <div className="section-heading plans-heading">
+          <div>
+            <span className="section-kicker">02 / WEBSITE PACKAGES</span>
+            <h2>Choose the right package</h2>
+            <p>
+              Four design levels, each with a different set of features.
+            </p>
+          </div>
+
+          <span className="plans-count">
+            ✦ {pricingPlans.length} DESIGNS AVAILABLE
+          </span>
+        </div>
+
+        <div className="plans-grid">
+          {pricingPlans.map((plan) => (
+            <TemplateCard
+              key={plan.id}
+              plan={plan}
+              theme={theme}
+              design={templateDesigns[plan.id]}
+              isSelected={selectedPlan?.id === plan.id}
+              onPreview={() => setPreviewPlan(plan)}
+              onSelect={() => handleSelectPlan(plan)}
+            />
+          ))}
+        </div>
+      </section>
+
+      {selectedPlan && (
+        <div className="selected-plan-bar">
+          <div className="selected-plan-info">
+            <span className="selected-check">✓</span>
+            <span>
+              <small>YOUR SELECTED PACKAGE</small>
+              <strong>{selectedPlan.name}</strong>
+            </span>
+          </div>
+
+          <div className="selected-plan-price">
+            ₹{Number(selectedPlan.price).toLocaleString("en-IN")}
+          </div>
+
+          <button
+            type="button"
+            className="checkout-button"
+            onClick={() => setShowCheckout(true)}
+          >
+            Continue to Checkout →
+          </button>
+
+          <button
+            type="button"
+            className="clear-selection"
+            onClick={() => setSelectedPlan(null)}
+            aria-label="Clear selection"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       {previewPlan && (
-        <PreviewWindow
+        <TemplatePreview
           plan={previewPlan}
           theme={theme}
           business={business}
@@ -842,75 +854,87 @@ function PlanPicker({ businessId }) {
         />
       )}
 
-      {/* Payment Confirmation Popup */}
       {showCheckout && selectedPlan && (
-        <dialog
-          ref={checkoutDialog}
-          className="checkout-dialog shadow-lg"
-          onCancel={(event) => {
-            event.preventDefault();
+        <div className="checkout-overlay">
+          <div className="checkout-dialog">
+            {paymentComplete ? (
+              <div className="checkout-success">
+                <div className="success-icon">✓</div>
+                <span className="section-kicker">DEMO CHECKOUT</span>
+                <h2>Checkout recorded!</h2>
+                <p>
+                  Your demonstration checkout was saved locally.
+                  No real payment was processed.
+                </p>
+                <button
+                  type="button"
+                  className="checkout-button checkout-full"
+                  onClick={closeCheckout}
+                >
+                  Finish
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="checkout-dialog-heading">
+                  <div>
+                    <span className="section-kicker">FINAL STEP</span>
+                    <h2>Review your package</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={closeCheckout}
+                    aria-label="Close checkout"
+                  >
+                    ×
+                  </button>
+                </div>
 
-            if (!processing) {
-              setShowCheckout(false);
-            }
-          }}
-        >
+                <div className="checkout-summary">
+                  <div>
+                    <small>BUSINESS</small>
+                    <strong>
+                      {business?.companyInfo?.companyName || "Your Business"}
+                    </strong>
+                  </div>
+                  <div>
+                    <small>PACKAGE</small>
+                    <strong>{selectedPlan.name}</strong>
+                  </div>
+                  <div className="checkout-total">
+                    <small>TOTAL</small>
+                    <strong>
+                      ₹{Number(selectedPlan.price).toLocaleString("en-IN")}
+                    </strong>
+                  </div>
+                </div>
 
-          <h3 className="fw-bold">
-            Confirm Checkout
-          </h3>
+                <div className="checkout-demo-note">
+                  This is a demo checkout. No actual payment will be
+                  collected.
+                </div>
 
-          <hr />
+                <button
+                  type="button"
+                  className="checkout-button checkout-full"
+                  onClick={handleMockPayment}
+                >
+                  Confirm Demo Checkout
+                </button>
 
-          <p>
-            <strong>Business: </strong>
-            {business.companyInfo.companyName}
-          </p>
-
-          <p>
-            <strong>Industry: </strong>
-            {business.companyInfo.industry}
-          </p>
-
-          <p>
-            <strong>Selected Plan: </strong>
-            {selectedPlan.name}
-          </p>
-
-          <h3 className="text-primary my-3">
-            {formatPrice(selectedPlan.price)}
-          </h3>
-
-          <div className="alert alert-warning">
-            This is a simulated payment.
-            No real money will be collected.
-            Your website will be published after confirmation.
+                <button
+                  type="button"
+                  className="checkout-cancel"
+                  onClick={closeCheckout}
+                >
+                  Cancel
+                </button>
+              </>
+            )}
           </div>
-
-          <button
-            type="button"
-            className="btn btn-primary w-100"
-            onClick={handleMockPayment}
-            disabled={processing}
-          >
-            {processing
-              ? "Processing Payment..."
-              : "Confirm Demo Checkout"}
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-outline-secondary w-100 mt-2"
-            disabled={processing}
-            onClick={() => setShowCheckout(false)}
-          >
-            Cancel
-          </button>
-
-        </dialog>
+        </div>
       )}
-
-    </div>
+    </main>
   );
 }
 

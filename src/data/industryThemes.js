@@ -1,3 +1,4 @@
+
 const industryThemes = {
   Healthcare: {
     name: "Healthcare",
@@ -53,6 +54,34 @@ const industryThemes = {
     heroTitle: "Taste the Difference",
     heroDescription: "Delicious food and memorable dining experiences.",
     heroGradient: "linear-gradient(135deg, #B71C1C, #F57C00)"
+  },
+
+  Education: {
+    name: "Education",
+    icon: "🎓",
+    primaryColor: "#1565C0",
+    secondaryColor: "#E3F2FD",
+    accentColor: "#42A5F5",
+    backgroundColor: "#FFFFFF",
+    textColor: "#263238",
+    fontFamily: "Arial, sans-serif",
+    heroTitle: "Learn Today, Lead Tomorrow",
+    heroDescription: "Building knowledge and shaping brighter futures.",
+    heroGradient: "linear-gradient(135deg, #0D47A1, #42A5F5)"
+  },
+
+  Other: {
+    name: "General Business",
+    icon: "🏢",
+    primaryColor: "#455A64",
+    secondaryColor: "#ECEFF1",
+    accentColor: "#78909C",
+    backgroundColor: "#FFFFFF",
+    textColor: "#263238",
+    fontFamily: "Arial, sans-serif",
+    heroTitle: "Welcome to Our Business",
+    heroDescription: "Professional solutions designed around your needs.",
+    heroGradient: "linear-gradient(135deg, #37474F, #78909C)"
   }
 };
 

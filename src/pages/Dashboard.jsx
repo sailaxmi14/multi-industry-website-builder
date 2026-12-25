@@ -1,371 +1,450 @@
-import { useEffect, useState } from "react";
+
+// import React from "react";
+// import { Link } from "react-router-dom";
+// import { useAuth } from "../context/AuthContext";
+
+// const Dashboard = () => {
+//   const { user } = useAuth();
+
+//   return (
+//     <div className="container py-5">
+//       <div className="mb-4">
+//         <h2 className="fw-bold">
+//           Welcome, {user?.name || "User"}!
+//         </h2>
+
+//         <p className="text-muted">
+//           Welcome to your Website Builder Dashboard.
+//           Manage your business website from here.
+//         </p>
+//       </div>
+
+//       <div className="row g-4 mt-3">
+//         {/* Business Profile */}
+//         <div className="col-md-4">
+//           <div className="card p-4 h-100 shadow-sm">
+//             <h5>Business Profile</h5>
+//             <p>
+//               Add your company information, branding,
+//               services, portfolio, statistics and reviews.
+//             </p>
+
+//             <Link
+//               to="/business-form"
+//               className="btn btn-primary mt-auto"
+//             >
+//               Create Business Website
+//             </Link>
+//           </div>
+//         </div>
+
+//         {/* Templates */}
+//         <div className="col-md-4">
+//           <div className="card p-4 h-100 shadow-sm">
+//             <h5>Website Templates</h5>
+//             <p>
+//               Choose a professional website design
+//               for your business industry.
+//             </p>
+
+//             <Link
+//               to="/templates"
+//               className="btn btn-primary mt-auto"
+//             >
+//               Choose Template
+//             </Link>
+//           </div>
+//         </div>
+
+//         {/* Pricing Plans */}
+//         <div className="col-md-4">
+//           <div className="card p-4 h-100 shadow-sm">
+//             <h5>Pricing Plans</h5>
+//             <p>
+//               Explore Basic, Standard, Professional
+//               and Premium website plans.
+//             </p>
+
+//             <Link
+//               to="/templates"
+//               className="btn btn-primary mt-auto"
+//             >
+//               View Plans
+//             </Link>
+//           </div>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Dashboard;
+
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
-
 import { useAuth } from "../context/AuthContext";
+import { useEffect, useState } from "react";
+import "../assets/styles/dashboard.css";
 
-import {
-  getBusinesses,
-  deleteBusiness
-} from "../services/businessService";
-
-import { getIndustryName } from "../utils/businessMapper";
-
-const Dashboard = () => {
+function Dashboard() {
   const { user } = useAuth();
 
-  const [websites, setWebsites] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [deletingId, setDeletingId] = useState(null);
-  const [reload, setReload] = useState(0);
+  const [business, setBusiness] = useState(null);
+  const [publishedWebsite, setPublishedWebsite] = useState(null);
 
-  // Retrieve the logged-in user's websites
   useEffect(() => {
-    let active = true;
+    try {
+      const savedBusiness = sessionStorage.getItem("businessData");
+      const savedWebsite = sessionStorage.getItem("publishedWebsite");
 
-    const fetchWebsites = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await getBusinesses();
-
-        if (!response.success || !Array.isArray(response.websites)) {
-          throw new Error("Invalid website response.");
-        }
-
-        if (active) {
-          setWebsites(response.websites);
-        }
-      } catch (error) {
-        if (active) {
-          setError(
-            error.message || "Unable to retrieve business profiles."
-          );
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
+      if (savedBusiness) {
+        setBusiness(JSON.parse(savedBusiness));
       }
-    };
 
-    fetchWebsites();
-
-    return () => {
-      active = false;
-    };
-  }, [reload]);
-
-  // Generate the frontend public website URL
-  const getPublicUrl = (slug) => {
-    return `${window.location.origin}/site/${encodeURIComponent(slug)}`;
-  };
-
-  // Copy published website URL
-  const handleCopyLink = async (slug) => {
-    try {
-      const publicUrl = getPublicUrl(slug);
-
-      await navigator.clipboard.writeText(publicUrl);
-
-      toast.success("Website link copied successfully!");
-    } catch {
-      toast.error("Unable to copy website link.");
-    }
-  };
-
-  // Delete business profile
-  const handleDelete = async (website) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${website.companyName}"? ` +
-      "This will permanently remove the business profile and its public website."
-    );
-
-    if (!confirmed) return;
-
-    try {
-      setDeletingId(website.id);
-
-      await deleteBusiness(website.id);
-
-      setWebsites((previousWebsites) =>
-        previousWebsites.filter(
-          (item) => item.id !== website.id
-        )
-      );
-
-      toast.success("Business profile deleted successfully.");
+      if (savedWebsite) {
+        setPublishedWebsite(JSON.parse(savedWebsite));
+      }
     } catch (error) {
-      toast.error(
-        error.message || "Unable to delete business profile."
-      );
-    } finally {
-      setDeletingId(null);
+      console.error("Unable to load dashboard data:", error);
     }
-  };
+  }, []);
+
+  const businessName =
+    business?.companyInfo?.companyName || "Your Business";
+
+  const userName = user?.name || user?.username || "User";
+
+  const hasBusiness = Boolean(
+    business?.companyInfo?.companyName
+  );
+
+  const hasPublishedWebsite = Boolean(
+    publishedWebsite?.slug || publishedWebsite?.url
+  );
+
+  const steps = [
+    {
+      number: "01",
+      title: "Create your account",
+      description: "Your account is ready.",
+      completed: true,
+      icon: "bi-person-check",
+    },
+    {
+      number: "02",
+      title: "Add business details",
+      description: "Enter your company information.",
+      completed: hasBusiness,
+      icon: "bi-building",
+    },
+    {
+      number: "03",
+      title: "Choose a template",
+      description: "Select your preferred website design.",
+      completed: Boolean(sessionStorage.getItem("selectedPlan")),
+      icon: "bi-palette",
+    },
+    {
+      number: "04",
+      title: "Publish your website",
+      description: "Complete checkout and get your link.",
+      completed: hasPublishedWebsite,
+      icon: "bi-globe",
+    },
+  ];
+
+  const completedSteps = steps.filter(
+    (step) => step.completed
+  ).length;
+
+  const progress = (completedSteps / steps.length) * 100;
+
+  const plans = [
+    {
+      name: "Basic",
+      price: "₹999",
+      icon: "bi-window",
+      description: "A simple professional business website.",
+    },
+    {
+      name: "Standard",
+      price: "₹1,999",
+      icon: "bi-layers",
+      description: "Showcase your business and founder profile.",
+    },
+    {
+      name: "Professional",
+      price: "₹2,999",
+      icon: "bi-briefcase",
+      description: "Display projects, gallery and reviews.",
+    },
+    {
+      name: "Premium",
+      price: "₹3,999",
+      icon: "bi-gem",
+      description: "An enhanced website experience.",
+    },
+  ];
 
   return (
-    <div className="container py-5">
+    <div className="dashboard-page">
+      <div className="dashboard-container">
 
-      {/* Dashboard Header */}
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        {/* Welcome section */}
+        <section className="dashboard-welcome">
+          <div>
+            <span className="dashboard-eyebrow">
+              YOUR WORKSPACE
+            </span>
 
-        <div>
-          <h2 className="fw-bold">
-            Welcome, {user?.name || "User"}!
-          </h2>
+            <h1>Welcome back, {userName}!</h1>
 
-          <p className="text-muted mb-0">
-            Create and manage your business websites.
-          </p>
-        </div>
+            <p>
+              Manage your business website and build your online presence.
+            </p>
+          </div>
 
-        <Link
-          to="/business-form"
-          className="btn btn-primary"
-        >
-          + Create Business Website
-        </Link>
+          <Link to="/business-form" className="dashboard-primary-btn">
+            <i className="bi bi-plus-lg"></i>
+            Create Website
+          </Link>
+        </section>
 
-      </div>
+        {/* Overview cards */}
+        <section className="dashboard-stats">
 
-      {/* Loading */}
-      {loading && (
-        <div className="text-center py-5">
-          <div
-            className="spinner-border text-primary"
-            role="status"
-          >
-            <span className="visually-hidden">
-              Loading...
+          <div className="dashboard-stat-card">
+            <div className="dashboard-stat-icon purple">
+              <i className="bi bi-building"></i>
+            </div>
+            <div>
+              <span>Business Profile</span>
+              <h3>{hasBusiness ? "Completed" : "Not Started"}</h3>
+            </div>
+          </div>
+
+          <div className="dashboard-stat-card">
+            <div className="dashboard-stat-icon blue">
+              <i className="bi bi-palette"></i>
+            </div>
+            <div>
+              <span>Website Progress</span>
+              <h3>{Math.round(progress)}%</h3>
+            </div>
+          </div>
+
+          <div className="dashboard-stat-card">
+            <div className="dashboard-stat-icon green">
+              <i className="bi bi-globe"></i>
+            </div>
+            <div>
+              <span>Website Status</span>
+              <h3>{hasPublishedWebsite ? "Published" : "Not Published"}</h3>
+            </div>
+          </div>
+
+        </section>
+
+        {/* Website progress */}
+        <section className="dashboard-section">
+          <div className="dashboard-section-heading">
+            <div>
+              <span className="dashboard-eyebrow">GET STARTED</span>
+              <h2>Website creation progress</h2>
+              <p>Follow these steps to publish your business website.</p>
+            </div>
+
+            <span className="dashboard-progress-label">
+              {completedSteps} of 4 completed
             </span>
           </div>
 
-          <p className="mt-3">
-            Loading your websites...
-          </p>
+          <div className="dashboard-progress-track">
+            <div
+              className="dashboard-progress-fill"
+              style={{ width: `${progress}%` }}
+            ></div>
+          </div>
+
+          <div className="dashboard-steps">
+            {steps.map((step) => (
+              <div className="dashboard-step" key={step.number}>
+                <div
+                  className={`dashboard-step-icon ${
+                    step.completed ? "completed" : ""
+                  }`}
+                >
+                  <i className={`bi ${step.completed ? "bi-check-lg" : step.icon}`}></i>
+                </div>
+
+                <div>
+                  <span className="dashboard-step-number">
+                    STEP {step.number}
+                  </span>
+                  <h4>{step.title}</h4>
+                  <p>{step.description}</p>
+                </div>
+
+                <span
+                  className={`dashboard-step-status ${
+                    step.completed ? "done" : ""
+                  }`}
+                >
+                  {step.completed ? "Done" : "Pending"}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Main content */}
+        <div className="dashboard-main-grid">
+
+          {/* Business website card */}
+          <section className="dashboard-content-card">
+            <div className="dashboard-card-heading">
+              <div>
+                <span className="dashboard-eyebrow">YOUR BUSINESS</span>
+                <h2>Business Profile</h2>
+              </div>
+              <i className="bi bi-building dashboard-heading-icon"></i>
+            </div>
+
+            <div className="dashboard-business-preview">
+              <div className="dashboard-business-icon">
+                <i className="bi bi-shop"></i>
+              </div>
+
+              <div>
+                <h3>{businessName}</h3>
+                <p>
+                  {business?.companyInfo?.industry ||
+                    "Add your business industry"}
+                </p>
+              </div>
+            </div>
+
+            <p className="dashboard-card-description">
+              {hasBusiness
+                ? "Your business information is saved. You can update it whenever required."
+                : "Add your company details, services, branding and contact information to get started."}
+            </p>
+
+            <Link to="/business-form" className="dashboard-outline-btn">
+              {hasBusiness ? "Edit Business Details" : "Complete Business Profile"}
+              <i className="bi bi-arrow-right"></i>
+            </Link>
+          </section>
+
+          {/* Published website card */}
+          <section className="dashboard-content-card">
+            <div className="dashboard-card-heading">
+              <div>
+                <span className="dashboard-eyebrow">YOUR WEBSITE</span>
+                <h2>Publication Status</h2>
+              </div>
+              <i className="bi bi-globe dashboard-heading-icon"></i>
+            </div>
+
+            {hasPublishedWebsite ? (
+              <>
+                <div className="dashboard-published-status">
+                  <i className="bi bi-check-circle-fill"></i>
+                  Website published
+                </div>
+
+                <p className="dashboard-card-description">
+                  Your website link is available.
+                </p>
+
+                <Link
+                  to={`/site/${publishedWebsite.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="dashboard-outline-btn"
+                >
+                  View Website
+                  <i className="bi bi-box-arrow-up-right"></i>
+                </Link>
+              </>
+            ) : (
+              <>
+                <div className="dashboard-unpublished-status">
+                  <i className="bi bi-clock-history"></i>
+                  Not published yet
+                </div>
+
+                <p className="dashboard-card-description">
+                  Choose a design and complete the checkout process to publish your website.
+                </p>
+
+                <Link to="/templates" className="dashboard-outline-btn">
+                  Explore Templates
+                  <i className="bi bi-arrow-right"></i>
+                </Link>
+              </>
+            )}
+          </section>
+
         </div>
-      )}
 
-      {/* Error Message */}
-      {!loading && error && (
-        <div className="alert alert-danger">
+        {/* Plans */}
+        <section className="dashboard-section dashboard-plans-section">
+          <div className="dashboard-section-heading">
+            <div>
+              <span className="dashboard-eyebrow">PRICING OPTIONS</span>
+              <h2>Choose your website plan</h2>
+              <p>Find the right features for your business.</p>
+            </div>
 
-          <p>{error}</p>
-
-          <button
-            className="btn btn-outline-danger"
-            onClick={() => setReload((value) => value + 1)}
-          >
-            Try Again
-          </button>
-
-        </div>
-      )}
-
-      {/* Empty Dashboard */}
-      {!loading && !error && websites.length === 0 && (
-        <div className="card border-0 shadow-sm text-center p-5">
-
-          <h4 className="fw-bold">
-            No Business Websites Yet
-          </h4>
-
-          <p className="text-muted">
-            Create your first business profile and choose
-            a website template.
-          </p>
-
-          <div>
-            <Link
-              to="/business-form"
-              className="btn btn-primary"
-            >
-              Create Your First Website
+            <Link to="/templates" className="dashboard-text-link">
+              View All Templates
+              <i className="bi bi-arrow-right"></i>
             </Link>
           </div>
 
-        </div>
-      )}
-
-      {/* Business Profiles */}
-      {!loading && !error && websites.length > 0 && (
-        <>
-          <h4 className="fw-bold mb-4">
-            My Websites ({websites.length})
-          </h4>
-
-          <div className="row g-4">
-
-            {websites.map((website) => (
-              <div
-                className="col-12 col-md-6 col-lg-4"
-                key={website.id}
-              >
-                <div className="card h-100 shadow-sm border-0">
-
-                  <div className="card-body d-flex flex-column">
-
-                    {/* Company Logo */}
-                    {website.logoUrl && (
-                      <div className="text-center mb-3">
-                        <img
-                          src={website.logoUrl}
-                          alt={`${website.companyName} logo`}
-                          style={{
-                            width: "100px",
-                            height: "100px",
-                            objectFit: "contain"
-                          }}
-                        />
-                      </div>
-                    )}
-
-                    {/* Company Details */}
-                    <h4 className="fw-bold">
-                      {website.companyName}
-                    </h4>
-
-                    <p className="text-muted">
-                      {website.tagline}
-                    </p>
-
-                    <p>
-                      <strong>Industry: </strong>
-                      {getIndustryName(website.industry)}
-                    </p>
-
-                    <p>
-                      <strong>Selected Plan: </strong>
-                      {website.selectedPlan || "Not selected"}
-                    </p>
-
-                    {website.price > 0 && (
-                      <p>
-                        <strong>Price: </strong>
-                        ₹{Number(website.price).toLocaleString("en-IN")}
-                      </p>
-                    )}
-
-                    {/* Payment and Publication Status */}
-                    <div className="d-flex flex-wrap gap-2 mb-3">
-
-                      <span
-                        className={`badge ${
-                          website.isPaid
-                            ? "bg-success"
-                            : "bg-warning text-dark"
-                        }`}
-                      >
-                        {website.isPaid ? "Paid" : "Unpaid"}
-                      </span>
-
-                      <span
-                        className={`badge ${
-                          website.isPublished
-                            ? "bg-success"
-                            : "bg-secondary"
-                        }`}
-                      >
-                        {website.isPublished
-                          ? "Published"
-                          : "Unpublished"}
-                      </span>
-
-                    </div>
-
-                    {/* Published Website Link */}
-                    {website.isPaid &&
-                      website.isPublished &&
-                      website.slug && (
-                        <div className="mb-3">
-
-                          <small className="text-muted">
-                            Public Website URL
-                          </small>
-
-                          <a
-                            href={getPublicUrl(website.slug)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="d-block text-break"
-                          >
-                            {getPublicUrl(website.slug)}
-                          </a>
-
-                        </div>
-                      )}
-
-                    {/* Dashboard Actions */}
-                    <div className="mt-auto d-grid gap-2">
-
-                      <Link
-                        to={`/business-form?id=${website.id}`}
-                        className="btn btn-outline-primary"
-                      >
-                        Edit Details
-                      </Link>
-
-                      {!website.isPaid && (
-                        <Link
-                          to={`/templates?id=${website.id}`}
-                          className="btn btn-primary"
-                        >
-                          Choose Template
-                        </Link>
-                      )}
-
-                      {website.isPaid &&
-                        website.isPublished &&
-                        website.slug && (
-                          <>
-                            <a
-                              href={getPublicUrl(website.slug)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn btn-success"
-                            >
-                              View Website
-                            </a>
-
-                            <button
-                              type="button"
-                              className="btn btn-outline-success"
-                              onClick={() =>
-                                handleCopyLink(website.slug)
-                              }
-                            >
-                              Copy Website Link
-                            </button>
-                          </>
-                        )}
-
-                      <button
-                        type="button"
-                        className="btn btn-outline-danger"
-                        disabled={deletingId !== null}
-                        onClick={() => handleDelete(website)}
-                      >
-                        {deletingId === website.id
-                          ? "Deleting..."
-                          : "Delete Website"}
-                      </button>
-
-                    </div>
-
-                  </div>
+          <div className="dashboard-plan-grid">
+            {plans.map((plan) => (
+              <div className="dashboard-plan-card" key={plan.name}>
+                <div className="dashboard-plan-icon">
+                  <i className={`bi ${plan.icon}`}></i>
                 </div>
+
+                <h3>{plan.name}</h3>
+                <h2>{plan.price}</h2>
+                <p>{plan.description}</p>
+
+                <Link to="/templates" className="dashboard-plan-link">
+                  Explore Plan
+                  <i className="bi bi-arrow-right"></i>
+                </Link>
               </div>
             ))}
-
           </div>
-        </>
-      )}
+        </section>
 
+        {/* Quick actions */}
+        <section className="dashboard-quick-actions">
+          <div>
+            <span className="dashboard-eyebrow">QUICK ACTIONS</span>
+            <h2>What would you like to do?</h2>
+          </div>
+
+          <div className="dashboard-action-buttons">
+            <Link to="/business-form">
+              <i className="bi bi-pencil-square"></i>
+              Edit Business
+            </Link>
+
+            <Link to="/templates">
+              <i className="bi bi-grid"></i>
+              Browse Templates
+            </Link>
+          </div>
+        </section>
+
+      </div>
     </div>
   );
-};
+}
 
 export default Dashboard;
