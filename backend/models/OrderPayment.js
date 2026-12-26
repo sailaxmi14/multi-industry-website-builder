@@ -14,7 +14,6 @@ const orderPaymentSchema = new mongoose.Schema(
             required: true
         },
 
-        // Reference to the purchased tier in the templates collection.
         templateId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Template"
@@ -38,8 +37,6 @@ const orderPaymentSchema = new mongoose.Schema(
 
         paymentStatus: {
             type: String,
-            // "paid" is written by checkout. The capitalised values keep
-            // orders saved by earlier versions valid.
             enum: ["paid", "Pending", "Success", "Failed"],
             default: "Pending"
         },
