@@ -4,7 +4,7 @@ ClickNGo is a MERN application for small businesses to create, preview, purchase
 
 ## Problem statement
 
-Small businesses often need a simple web presence but lack the time or budget to build and maintain a site. ClickNGo provides a guided form, ready made industry layouts, plan based templates, and a one time test checkout flow.
+Small businesses often need a simple web presnce but lack the time or budget to build and maintain a site. ClickNGo provides a guided form, ready made industry layouts, plan based templates, and a one time test checkout flow.
 
 ## Project objectives
 
