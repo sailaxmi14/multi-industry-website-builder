@@ -2,11 +2,10 @@ import mongoose from "mongoose";
 
 export const DEVICES = ["phone", "tablet", "desktop"];
 
-// Retained for cleanup of legacy visit totals when a website is deleted.
+
 const siteVisitSchema = new mongoose.Schema(
   {
-    // "<website id>:<YYYY-MM-DD>", so two visits at the same moment can
-    // never create two records for the same day.
+  
     _id: String,
 
     userId: {
