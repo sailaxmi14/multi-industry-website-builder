@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-// The user's own look. A field that is not set keeps the industry's look.
+
 const designSchema = new mongoose.Schema(
   {
     primaryColor: String,
