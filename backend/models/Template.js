@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
 
-// The four fixed, price-tiered templates. Industry styling comes from
-// IndustryTheme, so one template serves every industry.
 const templateSchema = new mongoose.Schema(
   {
     tierName: {
@@ -9,7 +7,7 @@ const templateSchema = new mongoose.Schema(
       enum: ["Basic", "Standard", "Professional", "Premium"],
       required: true,
       unique: true,
-      // Older industry-based documents have no tierName.
+      
       sparse: true
     },
 
