@@ -19,7 +19,6 @@ const themeFields = [
   "layout"
 ].join(" ");
 
-// Get all industry themes
 export const getAllThemes = async (req, res) => {
   try {
     const themes = await IndustryTheme.find()
