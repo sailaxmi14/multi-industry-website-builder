@@ -1,0 +1,79 @@
+CLICKNGO WEBSITE BUILDER — LOCAL START
+
+Use Node.js 22.13 or newer. The visible product brand is ClickNGo. The Healthcare/Hospital theme uses professional blue; IT & Software defaults to slate and dusty grey. Real Estate remains green and Restaurant remains warm terracotta.
+
+SECURITY AND DATABASE FIRST
+
+This working folder contains local .env files and a backend/backups directory. Do not share or submit those items. Their contents are private and are intentionally not documented here. Do not overwrite collaborators' files. For safe local testing, create a sanitized project copy that excludes .env files and backups, then configure your own private environment files and an isolated MongoDB database that supports transactions.
+
+Do not run the app or database seed scripts against a shared or production database. Do not paste secret values into ChatGPT, issues, source files, or documentation. Keep .env files private; retain only .env.example files in a public submission.
+
+WINDOWS
+
+1. Extract the project ZIP to a folder.
+2. In the project copy you will run, create backend/.env from backend/.env.example only if backend/.env does not already exist. Set your own private values for MONGO_URI, DB_NAME, JWT_SECRET, and Cloudinary variables. Stripe is optional; use test-mode credentials only.
+3. Create frontend/.env from frontend/.env.example only if frontend/.env does not already exist. Set VITE_API_BASE_URL to the backend URL ending in /api. For local development, the example uses http://localhost:5000/api.
+4. Install dependencies from the project root in two terminals:
+
+   Terminal 1:
+     cd backend
+     npm.cmd install
+     npm.cmd run dev
+
+   Terminal 2:
+     cd frontend
+     npm.cmd install
+     npm.cmd run dev
+
+5. Open http://localhost:5173. You can use start.cmd after the private backend and frontend environment files are configured for your isolated development setup.
+
+If a .env file already exists, do not copy over it. Confirm privately who owns it and use a separate sanitized copy for local setup.
+
+MAC OR LINUX
+
+From the project root, install and run the backend and frontend in separate terminals. Use npm instead of npm.cmd. Do not delete collaborator files or reuse a shared .env file.
+
+   Terminal 1:
+     cd backend
+     npm install
+     npm run dev
+
+   Terminal 2:
+     cd frontend
+     npm install
+     npm run dev
+
+Set up private environment files from the .env.example variable names before starting. Local development needs a MongoDB deployment that supports transactions (for example, a replica set).
+
+DATABASE SEEDING
+
+The backend seed command writes theme and plan records to the configured database. Run it only against a fresh, isolated database that you control:
+
+   cd backend
+   npm.cmd run seed
+
+Do not run seed or index scripts against a shared/live database without the database owner's approval.
+
+ENVIRONMENT VARIABLE NAMES
+
+Backend: PORT, NODE_ENV, CLIENT_URL, MONGO_URI, DB_NAME, JWT_SECRET, JWT_EXPIRES_IN, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
+
+Frontend: VITE_API_BASE_URL.
+
+No safe sample login credentials or verified deployed frontend/backend URLs are provided in this workspace. Do not invent or reuse real account credentials in a demo.
+
+DEPLOYMENT PREPARATION (NOT DEPLOYED)
+
+The project now includes render.yaml and frontend/firebase.json. These are configuration templates only. They do not deploy the app or supply provider accounts, URLs, database access, or credentials.
+
+1. Create a transaction-capable MongoDB Atlas database and configure MONGO_URI and DB_NAME in Render's private environment settings.
+2. Create the Render Blueprint from the project root. Set CLIENT_URL to the actual Firebase Hosting origin, and set JWT_SECRET and Cloudinary values privately. Stripe settings are optional and test-mode only.
+3. From frontend/, set VITE_API_BASE_URL to the actual Render URL ending in /api, run npm.cmd run build, select the Firebase project with firebase use --add, then run firebase deploy --only hosting.
+4. Verify /api/health, browser CORS, auth, simulated checkout, public URL, and direct refresh before recording URLs as deployed.
+
+Do not put credentials or invented URLs in documentation. See README.md and DEMO-CHECKLIST.md for deployment and recording steps.
+TROUBLESHOOTING
+
+- MongoDB connection failures can result from network access or an invalid private MONGO_URI. Check those values locally without sharing them.
+- EADDRINUSE means a local port is already in use; stop the existing local process or choose an available port.
+- Cannot find module/package: run the install command in the corresponding backend or frontend folder.

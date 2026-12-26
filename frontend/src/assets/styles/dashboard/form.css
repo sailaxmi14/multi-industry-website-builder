@@ -1,0 +1,780 @@
+/* Business form: section list beside the form, or above it on small screens */
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  /* Clears the top bar when the form scrolls to its start */
+  scroll-margin-top: 84px;
+}
+
+.form-tabs {
+  position: sticky;
+  top: 84px;
+}
+
+.form-tabs p {
+  display: none;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.form-tabs p strong {
+  color: var(--ink);
+}
+
+.form-tabs ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-tabs li {
+  position: relative;
+}
+
+/* Line from each number to the next. Every section draws the half on its own
+   side, so the halves meet even when a name takes two lines. */
+.form-tabs li + li::before,
+.form-tabs li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 25px;
+  width: 2px;
+  height: calc(50% - 17px);
+  background: #b9c5d3;
+  pointer-events: none;
+}
+
+.form-tabs li + li::before {
+  top: 0;
+}
+
+.form-tabs li:not(:last-child)::after {
+  bottom: 0;
+}
+
+.form-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.form-tabs button small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* The optional section is set apart from the six numbered ones */
+.form-tabs .is-extra {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.form-tabs .is-extra::before,
+.form-tabs li:has(+ .is-extra)::after {
+  display: none;
+}
+
+.form-tabs .is-extra .flow-dot {
+  border-style: dashed;
+  font-size: 14px;
+}
+
+.form-tabs button:hover:not(:disabled) {
+  background: #e7edf3;
+}
+
+.form-tabs button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.form-tabs button.is-current {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.form-tabs .is-current .flow-dot,
+.form-tabs .is-done .flow-dot {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.form-panel {
+  container: form / inline-size;
+  min-width: 0;
+  padding: 28px;
+}
+
+.form-panel h2 {
+  margin-bottom: 22px;
+  font-family: var(--display);
+  font-size: 24px;
+}
+
+.form-panel-text {
+  margin: -16px 0 24px;
+  color: var(--muted);
+}
+
+.field {
+  position: relative;
+}
+
+.field-count {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 0 0 18px;
+  padding: 9px 10px 9px 16px;
+  border-radius: 11px;
+  background: var(--wait-soft);
+  color: #6a4305;
+  font-size: 14.5px;
+}
+
+.draft-note .btn {
+  --bs-btn-color: #6a4305;
+  --bs-btn-hover-bg: rgba(122, 77, 6, 0.1);
+}
+
+.draft-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -8px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.draft-status svg {
+  flex: none;
+}
+
+.draft-status-saving svg {
+  animation: draft-spin 1s linear infinite;
+}
+
+.draft-status-saved {
+  color: #176b47;
+}
+
+.draft-status-error {
+  color: #a52b35;
+}
+
+.draft-status-error .btn {
+  margin-left: 4px;
+  --bs-btn-color: #a52b35;
+}
+
+@keyframes draft-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Suggestions */
+
+.idea-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.form-part > .idea-chips {
+  margin: 0 0 16px;
+}
+
+.idea-chips > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.idea-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid #b9d3d6;
+  border-radius: 99px;
+  background: #ffffff;
+  color: var(--teal-dark);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.idea-chips button:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.idea-chips svg {
+  flex: none;
+}
+
+/* Opening hours */
+
+.hours {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  list-style: none;
+}
+
+.hours li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 58px;
+  padding: 9px 16px;
+}
+
+.hours li + li {
+  border-top: 1px solid var(--line);
+}
+
+.hours-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  color: var(--muted);
+}
+
+.hours-times input {
+  width: 116px;
+  padding: 7px 8px 7px 10px;
+}
+
+.hours-closed {
+  color: var(--muted);
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: 146px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch i {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 23px;
+  border-radius: 99px;
+  background: #8c9ab0;
+  transition: background-color 0.18s;
+}
+
+.switch i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.18s var(--ease);
+}
+
+.switch input:checked + i {
+  background: var(--teal);
+}
+
+.switch input:checked + i::after {
+  transform: translateX(17px);
+}
+
+.switch input:focus-visible + i {
+  outline: 3px solid #6fc3cb;
+  outline-offset: 2px;
+}
+
+/* Live preview beside the form */
+
+.form-preview {
+  position: sticky;
+  top: 84px;
+}
+
+.form-preview > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.form-preview > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* Says that the picture follows the form */
+.live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #22a565;
+  animation: live-pulse 2.4s infinite;
+}
+
+@keyframes live-pulse {
+  from { box-shadow: 0 0 0 0 rgba(34, 165, 101, 0.5); }
+  60%, to { box-shadow: 0 0 0 9px rgba(34, 165, 101, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
+
+.form-preview .phone-frame {
+  height: min(620px, calc(100vh - 180px));
+  box-shadow: var(--shadow-2);
+}
+
+.form-preview .phone-frame > * {
+  height: 100%;
+}
+
+.form-preview .device-screen {
+  scrollbar-width: none;
+}
+
+.form-preview-empty {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 14.5px;
+  text-align: center;
+}
+
+.form-preview-empty svg {
+  margin-bottom: 6px;
+  color: var(--teal);
+  font-size: 34px;
+}
+
+.form-preview-empty strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+@media (min-width: 1400px) {
+  .form-layout {
+    grid-template-columns: 226px minmax(0, 1fr) 306px;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Two fields side by side need room, whatever stands beside the form */
+@container form (max-width: 470px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form-wide {
+  grid-column: 1 / -1;
+}
+
+.form-part + .form-part {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.form-part h3 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.form-part > p {
+  color: var(--muted);
+}
+
+.form-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 28px -28px -28px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: #ffffff;
+}
+
+.form-actions .btn:first-child:not(:last-child) {
+  margin-right: auto;
+}
+
+/* Images */
+
+.image-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.image-picker-preview {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 104px;
+  height: 104px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: #9aa7b8;
+  font-size: 28px;
+}
+
+.image-picker-preview img {
+  width: 100%;
+  height: 100%;
+}
+
+.image-picker-row.is-over .image-picker-preview,
+.photo-add.is-over {
+  border: 2px dashed var(--teal);
+  background: var(--teal-soft);
+}
+
+.image-picker.is-small .image-picker-preview {
+  width: 76px;
+  height: 56px;
+  font-size: 20px;
+}
+
+.photo-add small {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.image-picker label:focus-within,
+.photo-add:focus-within {
+  outline: 3px solid #6fc3cb;
+  outline-offset: 2px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.photo,
+.photo-add {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.photo button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(23, 36, 61, 0.85);
+  color: #ffffff;
+}
+
+.photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px dashed #a9c6cb;
+  color: var(--teal-dark);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-add:hover {
+  background: var(--teal-soft);
+}
+
+/* Services, projects and reviews */
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.entry legend {
+  float: left;
+  width: auto;
+  margin: 0;
+  padding-right: 100px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.entry-remove {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.entry-remove:hover {
+  background: #fbeceb;
+}
+
+/* Stats and map previews */
+
+.stat-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.stat-preview div {
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+}
+
+.stat-preview strong {
+  display: block;
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+
+.map-preview {
+  display: flex;
+  overflow: hidden;
+  height: 320px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+}
+
+.map-preview iframe {
+  width: 100%;
+  border: 0;
+}
+
+.map-preview p {
+  max-width: 44ch;
+  margin: auto;
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Laptops: the sections move above the form, the preview stays beside it */
+
+@media (max-width: 1399px) {
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 16px 24px;
+  }
+
+  .form-tabs {
+    grid-column: 1 / -1;
+  }
+
+  .form-tabs {
+    position: static;
+  }
+
+  .form-tabs p {
+    display: flex;
+  }
+
+  .form-tabs ol {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .form-tabs li {
+    flex: 1;
+  }
+
+  /* The numbers sit side by side here, 6px apart */
+  .form-tabs li + li::before,
+  .form-tabs li:not(:last-child)::after {
+    top: calc(50% - 1px);
+    bottom: auto;
+    width: calc(50% - 14px);
+    height: 2px;
+  }
+
+  .form-tabs li + li::before {
+    left: -3px;
+  }
+
+  .form-tabs li:not(:last-child)::after {
+    right: -3px;
+    left: auto;
+  }
+
+  .form-tabs button {
+    justify-content: center;
+    padding: 8px 4px;
+  }
+
+  .form-tab-name {
+    display: none;
+  }
+
+  .form-tabs .is-extra {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Phones and small tablets open the preview from the bar at the bottom of the form */
+
+@media (max-width: 899px) {
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.preview-button {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--navy);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--navy-soft);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--navy-deep);
+}
+
+/* The save buttons stay above the bottom bar */
+
+@media (max-width: 1099px) {
+  .form-actions {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-panel {
+    padding: 18px;
+  }
+
+  .form-actions {
+    margin: 24px -18px -18px;
+    padding: 12px 18px;
+  }
+
+  .form-actions .btn {
+    flex: 1 1 auto;
+    --bs-btn-padding-x: 10px;
+    white-space: nowrap;
+  }
+
+  .map-preview {
+    height: 240px;
+  }
+
+  .stat-preview div {
+    padding: 14px;
+  }
+
+  .stat-preview strong {
+    font-size: 24px;
+  }
+}

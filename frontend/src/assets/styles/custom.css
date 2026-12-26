@@ -1,0 +1,679 @@
+/* Building blocks shared by the public pages and the dashboard */
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:is(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid #6fc3cb;
+  outline-offset: 2px;
+}
+
+/* Brand */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand img {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.brand.on-dark {
+  color: #ffffff;
+}
+
+/* Buttons (Bootstrap base, our colours) */
+
+.btn {
+  --bs-btn-border-radius: 9px;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 15px;
+  --bs-btn-padding-x: 17px;
+  --bs-btn-padding-y: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s,
+    box-shadow 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  flex: none;
+  font-size: 1.15em;
+}
+
+.btn-sm {
+  --bs-btn-font-size: 14px;
+  --bs-btn-padding-x: 12px;
+  --bs-btn-padding-y: 6px;
+}
+
+.btn-lg {
+  --bs-btn-border-radius: 11px;
+  --bs-btn-font-size: 17px;
+  --bs-btn-padding-x: 24px;
+  --bs-btn-padding-y: 13px;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-bg: var(--teal-dark);
+  --bs-btn-hover-border-color: var(--teal-dark);
+  --bs-btn-active-bg: var(--teal-dark);
+  --bs-btn-active-border-color: var(--teal-dark);
+  --bs-btn-disabled-bg: var(--teal);
+  --bs-btn-disabled-border-color: var(--teal);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(20, 90, 97, 0.35);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--surface);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-color: var(--teal-dark);
+  --bs-btn-hover-bg: var(--teal-soft);
+  --bs-btn-hover-border-color: var(--teal);
+  --bs-btn-active-color: var(--teal-dark);
+  --bs-btn-active-bg: var(--teal-soft);
+  --bs-btn-active-border-color: var(--teal);
+  --bs-btn-disabled-color: var(--muted);
+  --bs-btn-disabled-border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(15, 26, 46, 0.05);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--danger);
+  --bs-btn-border-color: var(--danger);
+}
+
+/* Quiet button: no border until it is pointed at */
+.btn-quiet {
+  --bs-btn-color: var(--muted);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: #e9eef4;
+  --bs-btn-active-bg: #dfe6ee;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+}
+
+/* Square button that holds only an icon */
+.icon-button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+}
+
+.icon-button svg {
+  font-size: 18px;
+}
+
+.menu-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+}
+
+.alert {
+  padding: 12px 16px;
+  border: 1px solid #f3c9c6;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: #8c1d17;
+}
+
+.alert p {
+  margin-bottom: 10px;
+}
+
+/* Form fields */
+
+.field {
+  display: block;
+  width: 100%;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.field-star {
+  color: #d92d20;
+  font-weight: 700;
+}
+
+.field-optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.field-hint,
+.field-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.field-error {
+  color: var(--danger);
+}
+
+.form-control,
+.form-select {
+  padding: 10px 13px;
+  border-color: var(--line-strong);
+  border-radius: 9px;
+  color: var(--ink);
+}
+
+.form-select {
+  padding-right: 40px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(27, 114, 122, 0.18);
+}
+
+.form-control::placeholder {
+  color: #77849a;
+}
+
+.has-error .form-control {
+  border-color: var(--danger);
+}
+
+/* Panels, pills and small pieces */
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #e9eef4;
+  color: #44516a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pill.is-good { background: var(--good-soft); color: var(--good); }
+.pill.is-wait { background: var(--wait-soft); color: var(--wait); }
+.pill.is-teal { background: var(--teal-soft); color: var(--teal-dark); }
+
+/* A dot that says "live" without relying on colour alone: text sits beside it */
+.pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.flow-dot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #b9c5d3;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* A row of choices where one is active */
+.segments {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #e6ecf2;
+}
+
+.segments button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #44516a;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.segments button:hover {
+  color: var(--ink);
+}
+
+.segments button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 26, 46, 0.16);
+}
+
+.segments small {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grey shapes shown while content loads */
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e8edf3 25%, #f3f6f9 50%, #e8edf3 75%);
+  background-size: 200% 100%;
+  animation: skeleton 1.4s linear infinite;
+}
+
+@keyframes skeleton {
+  to { background-position: -200% 0; }
+}
+
+.page-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 50vh;
+  color: var(--muted);
+}
+
+.page-loading .spinner-border {
+  color: var(--teal);
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 480px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.notice > svg {
+  color: var(--teal);
+  font-size: 44px;
+}
+
+.notice h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 32px;
+}
+
+.notice p {
+  color: var(--muted);
+}
+
+/* Real templates drawn small */
+
+.thumbnail {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.thumbnail > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* Makes a whole website picture clickable. The picture itself has links, so
+   it cannot be placed inside one. */
+.cover-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+}
+
+.cover-link:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Browser window and phone around a website picture */
+
+.browser-frame {
+  overflow: hidden;
+  border: 1px solid rgba(15, 26, 46, 0.14);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--shadow-3);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #eef2f6;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.browser-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c7d0db;
+}
+
+.browser-address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #44516a;
+  font-size: 13px;
+}
+
+.browser-address span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone-frame {
+  overflow: hidden;
+  padding: 7px;
+  border-radius: 34px;
+  background: #0f1a2e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, var(--shadow-3);
+}
+
+.phone-frame > * {
+  overflow: hidden;
+  border-radius: 27px;
+}
+
+/* Pop-ups. They rise into place on large screens and slide up from the bottom
+   edge on phones. */
+
+.modal-window {
+  overflow: hidden;
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(88dvh, 860px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-3);
+}
+
+.modal-window[open] {
+  display: flex;
+  flex-direction: column;
+  animation: modal-in 0.32s var(--ease);
+}
+
+.modal-window:focus {
+  outline: 0;
+}
+
+.modal-window::backdrop {
+  background: rgba(13, 21, 38, 0.6);
+  backdrop-filter: blur(5px);
+  animation: fade-in 0.25s ease-out;
+}
+
+.modal-window.is-closing {
+  animation: modal-out 0.16s ease-in forwards;
+}
+
+.modal-window.is-closing::backdrop {
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+
+.modal-medium { width: min(720px, calc(100vw - 32px)); }
+.modal-large { width: min(980px, calc(100vw - 32px)); }
+
+.modal-full {
+  width: min(1360px, calc(100vw - 32px));
+  height: calc(100dvh - 32px);
+  max-height: none;
+}
+
+.modal-head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 24px 0;
+}
+
+.modal-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 21px;
+}
+
+.modal-icon.is-danger { background: var(--danger-soft); color: var(--danger); }
+.modal-icon.is-good { background: var(--good-soft); color: var(--good); }
+.modal-icon.is-amber { background: var(--amber-soft); color: var(--amber); }
+
+/* A short question without anything below it */
+.modal-head:has(+ .modal-actions) {
+  padding-bottom: 24px;
+}
+
+.modal-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.modal-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.modal-head .icon-button {
+  margin: -6px -8px 0 0;
+}
+
+.modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px 24px;
+}
+
+.modal-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  background: #f8fafc;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+}
+
+@keyframes modal-out {
+  to { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+}
+
+@keyframes sheet-out {
+  to { transform: translateY(100%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .modal-window:not(.modal-full) {
+    width: 100vw;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .modal-window:not(.modal-full)[open] {
+    animation: sheet-in 0.36s var(--ease);
+  }
+
+  .modal-window:not(.modal-full).is-closing {
+    animation: sheet-out 0.18s ease-in forwards;
+  }
+
+  .modal-full {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .modal-head {
+    padding: 20px 18px 0;
+  }
+
+  .modal-body {
+    padding: 18px;
+  }
+
+  .modal-actions {
+    padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .modal-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    --bs-gutter-x: 32px;
+  }
+}
+
+/* Notifications */
+
+.Toastify__toast-container {
+  --toastify-font-family: inherit;
+  --toastify-text-color-light: var(--ink);
+  --toastify-color-success: #1d8a52;
+  --toastify-toast-bd-radius: 12px;
+  --toastify-toast-shadow: var(--shadow-2), 0 0 0 1px rgba(15, 26, 46, 0.07);
+}
+
+/* Password input with its show button */
+.password-field {
+  position: relative;
+  display: block;
+}
+
+.password-field input {
+  padding-right: 48px;
+}
+
+.password-field button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.password-field button:hover {
+  color: var(--ink);
+}

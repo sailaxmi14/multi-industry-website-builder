@@ -1,0 +1,727 @@
+/* Themes: the row above the templates and the theme studio */
+
+/* Ready-made themes */
+
+.theme-choices {
+  position: relative;
+  display: grid;
+}
+
+.theme-choice {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 7px 4px 6px;
+  border-radius: 11px;
+  color: #44516a;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.theme-choice:hover {
+  background: #eef2f6;
+}
+
+.theme-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--main) 57%, var(--accent) 57%);
+  /* The inner line keeps a white or very light colour visible */
+  box-shadow: inset 0 0 0 1px rgba(15, 26, 46, 0.18);
+  transition: box-shadow 0.15s;
+}
+
+.theme-swatch svg {
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--ink);
+  stroke-width: 3.5;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.15s, transform 0.2s var(--ease);
+}
+
+.theme-choice:has(:checked) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.theme-choice:has(:checked) .theme-swatch {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+
+.theme-choice:has(:checked) svg {
+  opacity: 1;
+  transform: none;
+}
+
+.theme-choice:has(:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+
+:is(.theme-choice, .font-choices label, .corner-choices label):has(:focus-visible) {
+  outline: 3px solid #6fc3cb;
+  outline-offset: 1px;
+}
+
+/* Row above the templates. It follows its own width, not the screen's. */
+
+.theme-bar {
+  container: theme-bar / inline-size;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.theme-bar > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 24px;
+  padding: 10px 18px;
+}
+
+.theme-bar-text {
+  display: grid;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.theme-bar-text strong {
+  color: var(--ink);
+  font-size: 15.5px;
+}
+
+.theme-bar .theme-choices {
+  grid-auto-columns: minmax(90px, 98px);
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 2px;
+  overflow-x: auto;
+  margin: -4px;
+  padding: 4px;
+  scrollbar-width: none;
+}
+
+.theme-bar .theme-choice {
+  padding-inline: 1px;
+  white-space: nowrap;
+}
+
+@container theme-bar (max-width: 1070px) {
+  .theme-bar-text span {
+    display: none;
+  }
+}
+
+@container theme-bar (max-width: 900px) {
+  .theme-bar > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 14px 16px 10px;
+  }
+
+  .theme-bar .theme-choices {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-auto-columns: minmax(98px, 1fr);
+    justify-content: stretch;
+    /* Up to the edges, so it is clear that the row goes on */
+    margin: 0 -16px;
+    padding: 4px 12px;
+  }
+}
+
+@container theme-bar (max-width: 420px) {
+  .theme-bar .btn {
+    --bs-btn-font-size: 14px;
+    --bs-btn-padding-x: 12px;
+    --bs-btn-padding-y: 7px;
+  }
+}
+
+/* Theme studio: settings on the left, the real website on the right */
+
+.studio-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px 13px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.studio-head .modal-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.studio-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.studio-head p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 376px minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* Holds the hidden inputs of the choices. Without a position they would make
+   the whole window scroll when one of them gets the focus. */
+.studio-settings {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.studio-part {
+  padding: 20px 0 22px;
+}
+
+.studio-part + .studio-part {
+  border-top: 1px solid var(--line);
+}
+
+.studio-part h3 {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  letter-spacing: 0;
+}
+
+.studio-part h3 + p {
+  margin: -10px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.studio .theme-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 -4px;
+}
+
+.studio .theme-swatch {
+  width: 42px;
+  height: 42px;
+}
+
+/* Colours */
+
+.color-field + .color-field {
+  margin-top: 18px;
+}
+
+.color-field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.color-field input[type="color"] {
+  flex: none;
+  width: 58px;
+  height: 44px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.color-field input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-field input[type="color"]::-webkit-color-swatch {
+  border: 1px solid rgba(15, 26, 46, 0.18);
+  border-radius: 6px;
+}
+
+.color-field input[type="color"]::-moz-color-swatch {
+  border: 1px solid rgba(15, 26, 46, 0.18);
+  border-radius: 6px;
+}
+
+.color-field input[type="color"]:focus-visible {
+  outline: 3px solid #6fc3cb;
+  outline-offset: 2px;
+}
+
+.color-field .form-control {
+  font-variant-numeric: tabular-nums;
+}
+
+.color-note {
+  display: flex;
+  gap: 9px;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  color: #1f4a50;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.color-note svg {
+  flex: none;
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.color-note i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  vertical-align: -2px;
+  box-shadow: inset 0 0 0 1px rgba(15, 26, 46, 0.25);
+}
+
+/* Fonts and corners */
+
+.font-choices {
+  display: grid;
+  /* A long company name is cut off instead of widening the panel */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+:is(.font-choices, .corner-choices) label {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+:is(.font-choices, .corner-choices) label:hover {
+  border-color: var(--line-strong);
+  background: #f8fafc;
+}
+
+:is(.font-choices, .corner-choices) label:has(:checked) {
+  border-color: var(--teal);
+  background: #f5fafa;
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.font-choices label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 48px;
+  padding: 6px 14px;
+}
+
+.font-sample {
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.font-name {
+  flex: none;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+label:has(:checked) > .font-name {
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.corner-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.corner-choices label {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 10px 4px 8px;
+  color: #44516a;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.corner-choices label:has(:checked) {
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.corner-drawing {
+  --corner: 0px;
+  display: grid;
+  align-content: space-between;
+  width: 50px;
+  height: 50px;
+  padding: 6px;
+  border: 1.5px solid #8492a8;
+  border-radius: var(--corner);
+  background: var(--surface);
+}
+
+.corner-drawing i {
+  display: block;
+  height: 3px;
+  border-radius: 1px;
+  background: #b9c5d3;
+}
+
+.corner-drawing i:first-child {
+  height: 15px;
+  border-radius: calc(var(--corner) * 0.6);
+}
+
+.corner-drawing i:last-child {
+  width: 20px;
+  height: 8px;
+  border-radius: calc(var(--corner) * 0.5);
+  background: var(--teal);
+}
+
+.corner-drawing.is-soft { --corner: 7px; }
+.corner-drawing.is-round { --corner: 15px; }
+.corner-drawing.is-round { padding-inline: 8px; }
+
+.corner-drawing.is-original {
+  place-content: center;
+  border-color: transparent;
+  color: var(--teal);
+  font-size: 34px;
+}
+
+/* Opening photo */
+
+.photo-field figure {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 12px;
+  border-radius: 11px;
+}
+
+.photo-field img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  background: var(--page);
+  object-fit: cover;
+}
+
+.photo-field.is-over figure {
+  outline: 3px dashed var(--teal);
+  outline-offset: 2px;
+}
+
+.photo-field figcaption {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(15, 26, 46, 0.78);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.photo-field-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.photo-field-actions label:focus-within {
+  outline: 3px solid #6fc3cb;
+  outline-offset: 2px;
+}
+
+.photo-field > p {
+  margin-bottom: 0;
+}
+
+/* Preview */
+
+.studio-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.studio-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #f8fafc;
+}
+
+.studio-bar > strong {
+  overflow: hidden;
+  font-size: 14.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-bar > .segments:first-child {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.studio-bar .device-switch {
+  flex: none;
+}
+
+.studio .device-preview {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Messages and buttons */
+
+.studio-problem {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 18px;
+  border-top: 1px solid #f3c9c6;
+  background: var(--danger-soft);
+  color: #8c1d17;
+  font-size: 14.5px;
+}
+
+.studio-problem svg {
+  flex: none;
+  margin-top: 2px;
+  font-size: 18px;
+}
+
+.studio-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  background: #f8fafc;
+}
+
+.studio-foot > .btn:first-child {
+  margin-right: auto;
+}
+
+.studio-foot > .btn-quiet:disabled {
+  border-color: transparent;
+}
+
+.studio-foot > .btn-primary {
+  min-width: 128px;
+}
+
+.studio-foot p {
+  margin: 0 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.studio-foot .is-spinning {
+  animation: studio-spin 0.9s linear infinite;
+}
+
+.studio-short {
+  display: none;
+}
+
+@keyframes studio-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (max-width: 1023px) {
+  .studio-main {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+
+  .studio-settings {
+    padding: 0 16px;
+  }
+
+  /* A line of its own, so the buttons keep their width */
+  .studio-foot {
+    flex-wrap: wrap;
+  }
+
+  .studio-foot p {
+    order: -1;
+    flex: 1 0 100%;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+/* Phones: the website on top, the settings scroll below it */
+@media (max-width: 760px) {
+  .studio-head {
+    padding: 9px 10px 9px 14px;
+  }
+
+  .studio-head .modal-icon {
+    display: none;
+  }
+
+  .studio-head h2 {
+    font-size: 18px;
+  }
+
+  .studio-head p {
+    font-size: 13px;
+  }
+
+  .studio-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .studio-preview {
+    flex: none;
+    order: -1;
+    height: 42dvh;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Drawn smaller, so more than the first lines of the website is visible */
+  .studio .device-preview.is-phone {
+    padding-inline: 19%;
+  }
+
+  .studio-bar {
+    padding: 5px 8px 5px 14px;
+  }
+
+  .studio-bar .device-switch button {
+    padding: 5px 11px;
+  }
+
+  .studio-settings {
+    flex: 1;
+    border: 0;
+  }
+
+  .studio-part {
+    padding: 16px 0 18px;
+  }
+
+  .studio-foot {
+    gap: 8px;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+  }
+
+  .studio-foot .btn {
+    --bs-btn-padding-x: 12px;
+  }
+
+  .studio-foot p {
+    font-size: 13px;
+  }
+
+  .studio-long {
+    display: none;
+  }
+
+  .studio-short {
+    display: inline;
+  }
+}
+
+/* Heading of a website page: one button more than on the other pages */
+
+@media (max-width: 600px) {
+  .page-head-actions:has(.customise-button) {
+    flex-wrap: wrap;
+  }
+
+  .page-head-actions:has(.customise-button) > .btn-primary {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  .page-head-actions:has(.customise-button) > .btn-outline-primary {
+    --bs-btn-font-size: 14px;
+    --bs-btn-padding-x: 8px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 374px) {
+  .page-head-actions:has(.customise-button) {
+    gap: 8px;
+  }
+
+  .page-head-actions:has(.customise-button) > .btn-outline-primary {
+    --bs-btn-padding-x: 5px;
+  }
+
+  .page-head-actions:has(.customise-button) > .btn-outline-primary svg {
+    display: none;
+  }
+
+  .studio-foot .btn {
+    --bs-btn-font-size: 14px;
+    --bs-btn-padding-x: 9px;
+  }
+
+  .studio-foot > .btn-primary {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,226 @@
+/* Small laptops, tablets and phones, for every industry */
+
+@container site (max-width: 1080px) {
+  .site-links {
+    gap: 4px 20px;
+  }
+
+  /* The property layout always lists its services in full-width rows */
+  :where(.site:not([data-layout="property"])) .site-services:not([data-count="3"]) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container site (max-width: 960px) {
+  .site-menu-button {
+    display: flex;
+  }
+
+  .site-nav .site-wrap {
+    gap: 14px;
+    min-height: 70px;
+  }
+
+  /* The menu drops down over the page */
+  .site-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--gutter) 18px;
+    background: var(--nav-bg, var(--s-bg));
+    border-bottom: 1px solid var(--s-line);
+    box-shadow: 0 30px 40px -24px rgba(8, 16, 30, 0.4);
+  }
+
+  .site-links.is-open {
+    display: flex;
+    animation: site-drop 0.22s ease-out;
+  }
+
+  .site-links a {
+    padding: 14px 0;
+    font-size: 17px;
+  }
+
+  .site-links a + a {
+    border-top: 1px solid var(--s-line);
+  }
+
+  .site-links a::after {
+    content: none;
+  }
+
+  .site-links a[aria-current] {
+    color: var(--s-strong);
+  }
+}
+
+@container site (max-width: 860px) {
+  /* Opening screens: text first, then the picture */
+  .site-hero .hero-row {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .site-hero .hero-text {
+    max-width: 640px;
+  }
+
+  .hero-side:not(.is-dark) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-side:not(.is-dark) .hero-photo {
+    position: relative;
+    inset: auto;
+    height: clamp(260px, 56cqi, 440px);
+  }
+
+  .site-projects:not([data-count="3"], [data-count="6"]),
+  .site-reviews:not([data-count="1"]) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-reviews[data-count="3"] .review:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-about,
+  .site-contact,
+  [data-section="faq"] .site-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    order: 2;
+  }
+
+  .about-photo img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .site-founder {
+    grid-template-columns: minmax(0, 250px) 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@container site (max-width: 640px) {
+  .strip-links .strip-email {
+    display: none;
+  }
+
+  .strip-links {
+    flex: none;
+  }
+
+  .site-brand {
+    gap: 11px;
+    font-size: 19px;
+  }
+
+  .site-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-actions .site-button {
+    flex: 1 1 100%;
+  }
+
+  .site-services[data-count],
+  .site-projects[data-count],
+  .site-reviews[data-count],
+  .site-stats .site-wrap,
+  .site-founder {
+    grid-template-columns: 1fr;
+  }
+
+  .founder-photo {
+    max-width: 260px;
+  }
+
+  .site-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 36cqi;
+    gap: 8px;
+  }
+
+  /* Every photo takes one cell, and the last one fills a row left half empty */
+  .site-gallery[data-count] button:nth-child(n + 2) {
+    grid-area: auto / auto;
+  }
+
+  .site-gallery[data-count] button:nth-child(2n):last-child {
+    grid-column: span 2;
+  }
+
+  .footer-main {
+    grid-template-columns: auto 1fr;
+    gap: 36px 44px;
+    padding-top: 56px;
+    padding-bottom: 40px;
+  }
+
+  /* Phone and WhatsApp links along the bottom edge */
+  .site-float {
+    display: none;
+  }
+
+  .site-bar {
+    position: sticky;
+    bottom: var(--site-bottom, 0px);
+    z-index: 15;
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(16, 24, 43, 0.14);
+    background: #ffffff;
+    box-shadow: 0 -10px 30px -12px rgba(8, 16, 30, 0.3);
+  }
+
+  .site-bar a {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 48px;
+    border-radius: min(var(--button-radius, var(--site-radius)), 14px);
+    background: color-mix(in srgb, var(--site-primary) 9%, #ffffff);
+    color: var(--site-dark);
+    font-size: clamp(13.5px, 3.85cqi, 15px);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .site-bar a:last-child {
+    background: var(--site-primary);
+    color: #ffffff;
+  }
+
+  .site-bar svg {
+    flex: none;
+    font-size: 19px;
+  }
+
+}
+
+@keyframes site-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+}

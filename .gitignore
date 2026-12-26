@@ -1,0 +1,16 @@
+# Private configuration and database exports
+**/.env
+**/.env.*
+!**/.env.example
+backend/backups/
+
+# Generated dependencies and frontend output
+**/node_modules/
+frontend/dist/
+
+# Local tooling and logs
+.firebase/
+.vercel/
+coverage/
+*.log
+firebase-debug.log

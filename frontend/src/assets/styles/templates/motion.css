@@ -1,0 +1,44 @@
+/* Premium: smooth animations. Nothing moves for visitors who asked their
+   device for less motion, and everything is visible on paper. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .is-animated [data-reveal] {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.8s ease-out,
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .is-animated [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Only fades: a form that is still moving up would make the "Contact"
+     button stop at the wrong height */
+  .is-animated [data-section="contact"] [data-reveal] {
+    transform: none;
+  }
+
+  .is-animated .hero-photo img {
+    animation: site-zoom 16s ease-out both;
+  }
+
+  .is-animated .hero-text > *,
+  .is-animated :is(.hero-aside, .hero-panel) {
+    animation: site-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .is-animated .hero-text > :nth-child(2) { animation-delay: 0.08s; }
+  .is-animated .hero-text > :nth-child(3) { animation-delay: 0.16s; }
+  .is-animated .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+  .is-animated :is(.hero-aside, .hero-panel) { animation-delay: 0.32s; }
+}
+
+@keyframes site-zoom {
+  from { transform: scale(1.09); }
+}
+
+@keyframes site-rise {
+  from { opacity: 0; transform: translateY(30px); }
+}

@@ -1,0 +1,67 @@
+/* Page not found */
+
+.lost {
+  padding-block: clamp(28px, 5vw, 72px) clamp(56px, 8vw, 112px);
+}
+
+.lost .browser-frame {
+  max-width: 980px;
+  margin-inline: auto;
+  box-shadow: var(--shadow-2);
+}
+
+.lost-page {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: clamp(28px, 5vw, 60px) clamp(18px, 5vw, 60px) clamp(40px, 6vw, 76px);
+  text-align: center;
+}
+
+.lost-page h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.lost-page p {
+  max-width: 46ch;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.lost-page > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+/* An empty page layout: a title, text and three boxes */
+.lost-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.lost-blocks i {
+  height: 84px;
+  border: 2px dashed #c3cedb;
+  border-radius: 12px;
+}
+
+.lost-blocks i:nth-child(1) {
+  grid-column: span 2;
+}
+
+.lost-blocks i:nth-child(2) {
+  border: 0;
+  background: var(--amber-bright);
+  transform: rotate(9deg) translate(6px, 8px);
+}

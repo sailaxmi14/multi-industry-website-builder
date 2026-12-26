@@ -1,0 +1,679 @@
+/* Frame of every client website: colours, type, header, hero and footer */
+
+.site {
+  /* Space at the left and right edge of the page */
+  --gutter: clamp(20px, 3.6cqi, 44px);
+  container: site / inline-size;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  font-family: var(--site-font);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Colours by surface. Everything below uses only these --s-* names. */
+
+.site,
+.tone-plain,
+.tone-soft,
+.site-dialog {
+  --s-bg: var(--site-page);
+  --s-ink: var(--site-text);
+  --s-heading: var(--site-dark);
+  --s-strong: var(--site-primary);
+  --s-muted: var(--site-muted);
+  --s-line: color-mix(in srgb, var(--site-dark) 15%, transparent);
+  --s-line-strong: color-mix(in srgb, var(--site-dark) 34%, transparent);
+  --s-card: #ffffff;
+  --s-tint: color-mix(in srgb, var(--site-primary) 9%, transparent);
+  --s-button: var(--site-primary);
+  --s-on-button: #ffffff;
+  --s-button-hover: var(--site-dark);
+  background: var(--s-bg);
+  color: var(--s-ink);
+}
+
+.tone-soft {
+  --s-bg: var(--site-soft);
+}
+
+.tone-dark,
+.site-strip,
+.site-stats,
+.site-footer,
+.site-hero.is-dark {
+  --s-bg: var(--site-dark);
+  --s-ink: #e9ecf2;
+  --s-heading: #ffffff;
+  --s-strong: var(--site-accent-on-dark);
+  --s-muted: #c9ced9;
+  --s-line: rgba(255, 255, 255, 0.17);
+  --s-line-strong: rgba(255, 255, 255, 0.42);
+  --s-card: color-mix(in srgb, #ffffff 6%, var(--site-dark));
+  --s-tint: rgba(255, 255, 255, 0.09);
+  --s-button: var(--site-accent);
+  --s-on-button: var(--site-on-accent);
+  --s-button-hover: var(--site-accent-hover);
+  background: var(--s-bg);
+  color: var(--s-ink);
+}
+
+.site :where(h1, h2, h3, p, ul, dl, dd, figure, blockquote, address) {
+  margin: 0;
+}
+
+.site :where(ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.site :where(h1, h2, h3) {
+  color: var(--s-heading);
+  font-family: var(--site-heading);
+  font-weight: var(--heading-weight, 700);
+  letter-spacing: var(--heading-spacing, -0.02em);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.site :where(p) {
+  text-wrap: pretty;
+}
+
+.site h2 {
+  font-size: clamp(30px, 4.1cqi, 50px);
+}
+
+.site h3 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.site :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 3px solid var(--s-strong);
+  outline-offset: 3px;
+}
+
+.site :where(a, button) {
+  color: inherit;
+}
+
+.site :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+}
+
+.site-wrap {
+  width: 100%;
+  max-width: 1288px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 26px;
+  border: 1.5px solid var(--s-button);
+  border-radius: var(--button-radius, var(--site-radius));
+  background: var(--s-button);
+  color: var(--s-on-button);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s,
+    transform 0.2s;
+}
+
+.site-button {
+  color: var(--s-on-button);
+}
+
+.site-button svg {
+  flex: none;
+  font-size: 1.15em;
+}
+
+.site-button:hover {
+  border-color: color-mix(in srgb, var(--s-button) 86%, var(--s-button-hover));
+  background: color-mix(in srgb, var(--s-button) 86%, var(--s-button-hover));
+}
+
+.site-button:active {
+  transform: translateY(1px);
+}
+
+.site-button.is-quiet {
+  border-color: var(--s-line-strong);
+  background: transparent;
+}
+
+.site-button.is-quiet {
+  color: var(--s-heading);
+}
+
+.site-button.is-quiet:hover {
+  border-color: var(--s-heading);
+  background: var(--s-tint);
+}
+
+.site-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: min(var(--site-radius), 18px);
+  background: var(--s-tint);
+  color: var(--s-strong);
+  font-size: 30px;
+}
+
+.site-logo {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.site-logo.is-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--s-strong);
+  font-size: 34px;
+}
+
+/* "● Open now, until 6 pm" */
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.open-status::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e0a03a;
+}
+
+.open-status.is-open::before {
+  background: #2fb673;
+  box-shadow: 0 0 0 4px rgba(47, 182, 115, 0.22);
+}
+
+/* Thin line above the menu */
+
+.site-strip {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.site-strip .site-wrap,
+.strip-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 26px;
+}
+
+.site-strip .site-wrap {
+  min-height: 42px;
+}
+
+.strip-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strip-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Menu */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--nav-bg, var(--s-bg));
+  border-bottom: 1px solid var(--s-line);
+}
+
+.site-nav .site-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px 32px;
+  min-height: 80px;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+  color: var(--s-heading);
+  font-family: var(--site-heading);
+  font-size: 21px;
+  font-weight: var(--heading-weight, 700);
+  letter-spacing: var(--heading-spacing, -0.02em);
+  line-height: 1.2;
+}
+
+.site-brand {
+  color: var(--s-heading);
+}
+
+/* A very long name stays on two lines, so the menu keeps its place */
+.site-brand > span:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.footer-brand .site-brand > span:last-child {
+  -webkit-line-clamp: none;
+}
+
+.site-links {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px 28px;
+}
+
+.site-links a {
+  position: relative;
+  padding: 10px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.site-links a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 2px;
+  background: var(--s-strong);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.25s;
+}
+
+.site-links a:hover::after,
+.site-links a[aria-current]::after {
+  transform: none;
+}
+
+.site-menu-button {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: min(var(--site-radius), 14px);
+  background: var(--s-tint);
+  color: var(--s-heading);
+  font-size: 22px;
+}
+
+/* Opening screen */
+
+.site-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  scroll-margin-top: 200px;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.hero-photo img,
+.hero-picture,
+.hero-dish {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-row {
+  display: grid;
+  align-items: center;
+  gap: 48px 64px;
+}
+
+.hero-text {
+  max-width: 660px;
+}
+
+.site-hero h1 {
+  font-size: clamp(42px, 6cqi, 76px);
+  line-height: 1.04;
+}
+
+.site-hero h1[data-long] {
+  font-size: clamp(34px, 4.3cqi, 54px);
+  line-height: 1.1;
+}
+
+.site-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: var(--s-strong);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.site-eyebrow svg {
+  flex: none;
+  font-size: 1.45em;
+}
+
+.site-tagline {
+  max-width: 34em;
+  margin-top: 22px;
+  font-size: clamp(18px, 1.7cqi, 22px);
+  line-height: 1.5;
+}
+
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.hero-centered .hero-text {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-centered .site-tagline {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.hero-centered .site-actions {
+  justify-content: center;
+}
+
+.hero-aside {
+  position: relative;
+}
+
+.hero-split .hero-row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.hero-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 340px;
+  padding: 16px 22px 16px 16px;
+  border-radius: var(--site-radius);
+  background: #ffffff;
+  color: var(--site-text);
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: 0 20px 50px -16px rgba(10, 20, 35, 0.35);
+}
+
+.hero-card .site-icon {
+  background: color-mix(in srgb, var(--site-primary) 10%, #ffffff);
+  color: var(--site-primary);
+}
+
+.hero-card > div {
+  display: grid;
+  gap: 3px;
+}
+
+.hero-card :is(strong, .open-status) {
+  color: var(--site-dark);
+  font-weight: 700;
+}
+
+.hero-panel-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  padding: 26px;
+}
+
+.panel-text {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.panel-text strong {
+  color: var(--s-heading);
+  font-family: var(--site-heading);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.panel-text span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--s-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Address, hours and phone under the opening screen */
+
+.site-info ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+.site-info li {
+  display: flex;
+  gap: 16px;
+  padding: 28px 24px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.site-info svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--s-strong);
+  font-size: 23px;
+}
+
+.site-info strong {
+  display: block;
+  color: var(--s-heading);
+}
+
+.site-info span {
+  white-space: pre-line;
+}
+
+.site-info a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Footer */
+
+.site-footer {
+  font-size: 15.5px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr;
+  gap: 40px 64px;
+  padding-top: 72px;
+  padding-bottom: 56px;
+}
+
+.footer-brand p {
+  max-width: 34em;
+  margin-top: 18px;
+  color: var(--s-muted);
+}
+
+.footer-main :is(nav, address) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  font-style: normal;
+}
+
+.footer-main :is(nav, address) > strong {
+  margin-bottom: 6px;
+  color: var(--s-heading);
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  padding-top: 22px;
+  padding-bottom: 26px;
+  font-size: 14.5px;
+}
+
+.footer-end::before {
+  content: "";
+  flex: 1 0 100%;
+  height: 1px;
+  margin-bottom: 14px;
+  background: var(--s-line);
+}
+
+.footer-end a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.site-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.site-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: min(var(--site-radius), 50%);
+  background: var(--s-tint);
+  color: var(--s-heading);
+  font-size: 23px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.site-social a:hover {
+  background: var(--s-button);
+  color: var(--s-on-button);
+}
+
+/* WhatsApp button and the phone bar. A page can lift them above its own bar
+   by setting --site-bottom. */
+
+.site-float {
+  position: sticky;
+  bottom: calc(var(--site-bottom, 0px) + 24px);
+  z-index: 15;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: 0;
+  padding-right: 24px;
+  pointer-events: none;
+}
+
+.site-float a {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 14px;
+  border-radius: 29px;
+  background: #0f7a4a;
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7),
+    0 12px 28px -8px rgba(8, 50, 30, 0.6);
+  pointer-events: auto;
+}
+
+.site-float svg {
+  flex: none;
+  font-size: 30px;
+}
+
+.site-float span {
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  transition: max-width 0.35s, opacity 0.25s, margin 0.35s;
+}
+
+.site-float a:is(:hover, :focus-visible) span {
+  max-width: 190px;
+  margin: 0 6px 0 10px;
+  opacity: 1;
+}
+
+.site-bar {
+  display: none;
+}
+
+.thumbnail :is(.site-float, .site-bar) {
+  display: none;
+}

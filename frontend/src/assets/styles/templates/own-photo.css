@@ -1,0 +1,49 @@
+/* The photos of the industries are chosen so that the text on them is easy to
+   read. A client's own photo can be very light or very dark, so the shade
+   between the photo and the text is stronger. */
+
+@container site (min-width: 861px) {
+  .site[data-own-photo][data-layout="medical"] .hero-enhanced .hero-photo::after {
+    background: linear-gradient(
+      90deg,
+      var(--site-soft) 36%,
+      color-mix(in srgb, var(--site-soft) 90%, transparent) 54%,
+      color-mix(in srgb, var(--site-soft) 0%, transparent) 82%
+    );
+  }
+
+  .site[data-own-photo][data-layout="technology"] .hero-side .hero-photo {
+    mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.85) 72%);
+  }
+
+  .site[data-own-photo][data-layout="technology"] .hero-enhanced .hero-photo {
+    mask-image: linear-gradient(90deg, transparent 20%, rgba(0, 0, 0, 0.62) 76%);
+  }
+
+  .site[data-own-photo][data-layout="food"] .hero-enhanced .hero-photo::after {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--site-dark) 72%, transparent) 30%,
+      color-mix(in srgb, var(--site-dark) 45%, transparent) 60%,
+      color-mix(in srgb, var(--site-dark) 12%, transparent)
+    );
+  }
+}
+
+@container site (max-width: 860px) {
+  .site[data-own-photo][data-layout="technology"] .site-hero:is(.hero-side, .hero-enhanced) .hero-photo {
+    mask-image: linear-gradient(200deg, rgba(0, 0, 0, 0.13), transparent 74%);
+  }
+
+  .site[data-own-photo][data-layout="food"] .site-hero.hero-enhanced .hero-photo::after {
+    background: color-mix(in srgb, var(--site-dark) 58%, transparent);
+  }
+}
+
+.site[data-own-photo][data-layout="property"] .hero-enhanced .hero-text::before {
+  background: color-mix(in srgb, var(--site-dark) 90%, transparent);
+}
+
+.site[data-own-photo][data-layout="technology"] .hero-panel {
+  background: color-mix(in srgb, var(--site-page) 94%, var(--site-soft));
+}

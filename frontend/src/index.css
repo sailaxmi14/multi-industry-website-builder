@@ -1,0 +1,76 @@
+/* Design tokens shared by every page of the builder. Client websites do not
+   use them: their colours come from the industry theme. */
+:root {
+  --navy: #17243d;
+  --navy-deep: #0f1a2e;
+  --navy-soft: #223353;
+  --teal: #1b727a;
+  --teal-dark: #145a61;
+  --teal-bright: #7fd6d8;
+  --teal-soft: #e4f1f2;
+  --amber: #a86a0c;
+  --amber-bright: #f2b33d;
+  --amber-soft: #fdf1d8;
+
+  --page: #f4f7fa;
+  --surface: #ffffff;
+  --line: #dfe6ed;
+  --line-strong: #bcc8d6;
+  --ink: #16213a;
+  --muted: #56637a;
+
+  --good: #17693f;
+  --good-soft: #e2f3e9;
+  --wait: #7a4d06;
+  --wait-soft: #fdf1d8;
+  --danger: #b3261e;
+  --danger-soft: #fdeceb;
+
+  --radius-small: 8px;
+  --radius: 12px;
+  --radius-large: 20px;
+
+  --shadow-1: 0 1px 2px rgba(15, 26, 46, 0.05), 0 1px 3px rgba(15, 26, 46, 0.06);
+  --shadow-2: 0 2px 4px rgba(15, 26, 46, 0.04), 0 12px 28px -10px rgba(15, 26, 46, 0.18);
+  --shadow-3: 0 30px 70px -20px rgba(15, 26, 46, 0.45);
+
+  --display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

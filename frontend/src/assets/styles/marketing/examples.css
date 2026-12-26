@@ -1,0 +1,364 @@
+/* Examples */
+
+.examples-switch {
+  position: sticky;
+  z-index: 10;
+  top: 76px;
+  padding-block: 14px;
+  background: var(--page);
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 4.4vw, 64px) clamp(20px, 2.6vw, 36px);
+  padding-block: 18px clamp(56px, 8vw, 112px);
+}
+
+.example-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border-radius: 18px;
+  color: var(--ink);
+}
+
+.example-picture {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e3e9f0;
+  box-shadow: 0 0 0 1px rgba(15, 26, 46, 0.1);
+  transition: box-shadow 0.3s;
+}
+
+.example-picture::after {
+  display: none;
+}
+
+.example-picture,
+.example-picture .panning {
+  aspect-ratio: 4 / 3;
+}
+
+.example-card:hover .example-picture {
+  box-shadow: 0 0 0 1px rgba(15, 26, 46, 0.1), var(--shadow-2);
+}
+
+/* Slides at one steady speed however long the page is */
+.example-card.is-pointed .panning-page {
+  transition: transform calc(var(--distance) * 4.5ms) linear 0.35s;
+}
+
+.example-text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 18px 4px 0;
+}
+
+.example-text h2 {
+  font-size: 27px;
+  letter-spacing: -0.025em;
+}
+
+.example-price {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.example-text p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.example-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--teal);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The whole card opens the example */
+.example-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+}
+
+.example-open:focus-visible {
+  outline: none;
+}
+
+.example-open:focus-visible::after {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.example-card:hover .example-open {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 879px) {
+  .examples-switch {
+    top: 66px;
+  }
+}
+
+@media (max-width: 700px) {
+  .examples-switch {
+    position: static;
+  }
+
+  .example-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .example-text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .example-text > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Bar over an example website */
+
+/* --site-bottom lifts the website's own floating buttons above the bar */
+.example-page {
+  --site-bottom: 92px;
+  padding-bottom: 104px;
+}
+
+.example-dock {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--navy-deep);
+  box-shadow: var(--shadow-3), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: Inter, system-ui, sans-serif;
+  transform: translateX(-50%);
+  animation: dock-in 0.5s 0.4s var(--ease) backwards;
+}
+
+@keyframes dock-in {
+  from { opacity: 0; transform: translate(-50%, 40px); }
+}
+
+.dock-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  color: #cdd6e4;
+  font-size: 19px;
+}
+
+.dock-back:hover {
+  background: #22314e;
+  color: #ffffff;
+}
+
+.dock-business {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 32px auto;
+  column-gap: 11px;
+  padding: 5px 34px 5px 8px;
+  border-radius: 11px;
+}
+
+.dock-business:hover {
+  background: #22314e;
+}
+
+.dock-business:has(select:focus-visible) {
+  outline: 3px solid #6fc3cb;
+}
+
+.dock-business img {
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.dock-note {
+  color: #a9b7cb;
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* The whole label opens the list */
+.dock-business select {
+  grid-column: 2;
+  margin: 0 -26px 0 0;
+  padding: 0 26px 0 0;
+  border: 0;
+  outline: none;
+  appearance: none;
+  background: none;
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.dock-business option {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.dock-business > svg {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  color: #a9b7cb;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.dock-tiers {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #1c2a45;
+}
+
+.dock-tiers a {
+  padding: 5px 13px;
+  border-radius: 9px;
+  color: #cdd6e4;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.dock-tiers small {
+  display: block;
+  color: #a9b7cb;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dock-tiers a:hover {
+  color: #ffffff;
+}
+
+.dock-tiers [aria-current] {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.dock-tiers [aria-current] small {
+  color: var(--muted);
+}
+
+.example-dock .btn {
+  flex: none;
+  --bs-btn-padding-y: 11px;
+  --bs-btn-border-radius: 11px;
+}
+
+@media (max-width: 899px) {
+  .example-page {
+    --site-bottom: 130px;
+    padding-bottom: 136px;
+  }
+
+  .example-dock {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 10px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    width: auto;
+    max-width: 560px;
+    margin-inline: auto;
+    transform: none;
+    animation-name: fade-in;
+  }
+
+  .dock-tiers {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .dock-tiers a {
+    flex: 1 1 auto;
+    padding-inline: 4px;
+    font-size: 13.5px;
+  }
+
+  .dock-business {
+    padding-inline: 4px 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .example-dock {
+    gap: 6px;
+  }
+
+  .dock-back {
+    width: 34px;
+  }
+
+  .dock-business {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .dock-business img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dock-business select {
+    width: calc(100% + 26px);
+    overflow: hidden;
+    font-size: 14.5px;
+    text-overflow: ellipsis;
+  }
+
+  .example-dock .btn {
+    --bs-btn-padding-x: 11px;
+    --bs-btn-font-size: 14px;
+  }
+
+  .dock-tiers a {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .example-dock {
+    animation-delay: 0s;
+  }
+}

@@ -1,0 +1,91 @@
+/* Corners a client chose in the theme studio: sharp, soft or round. Without a
+   choice nothing here applies, and every industry keeps its own shapes.
+
+     --corner-small: form fields, icons and labels
+     --corner-card: cards and pictures (the same as --site-radius)
+     --corner-large: the biggest pictures and panels
+     --corner-curve: circles and wide curves. "Round" keeps them. */
+
+.site[data-corners] {
+  --corner-card: var(--site-radius);
+}
+
+.site[data-corners="sharp"] {
+  --button-radius: 0px;
+  --corner-small: 0px;
+  --corner-large: 0px;
+  --corner-curve: 0px;
+  --arch: 0px;
+  --arch-line: 0px;
+}
+
+.site[data-corners="soft"] {
+  --button-radius: 10px;
+  --corner-small: 10px;
+  --corner-large: 18px;
+  --corner-curve: 18px;
+  --arch: 18px;
+  --arch-line: 32px;
+}
+
+.site[data-corners="round"] {
+  --button-radius: 999px;
+  --corner-small: 20px;
+  --corner-large: 46px;
+}
+
+.site[data-corners="sharp"] .site-float a {
+  border-radius: 0;
+}
+
+.site[data-corners="soft"] .site-float a {
+  border-radius: 14px;
+}
+
+.site[data-corners] .site-dialog {
+  border-radius: min(var(--site-radius), 24px);
+}
+
+/* Pictures without a radius of their own */
+.site[data-corners][data-layout="property"] .service-photo {
+  border-radius: var(--corner-small);
+}
+
+/* IT & Software joins its cards into one grid. Rounded cards need some space
+   between them. */
+.site[data-layout="technology"]:is([data-corners="soft"], [data-corners="round"]) {
+  .site-services,
+  .site-projects,
+  .site-reviews {
+    gap: 18px;
+    border: 0;
+  }
+
+  .service,
+  .project,
+  .review {
+    overflow: hidden;
+    border: 1px solid var(--s-line);
+    border-radius: var(--corner-card);
+  }
+
+  .service::before {
+    top: 0;
+    left: 0;
+  }
+
+  .service:hover::before {
+    width: 100%;
+  }
+
+  .hero-panel,
+  .site-founder {
+    overflow: hidden;
+    border-radius: var(--corner-card);
+  }
+
+  /* The edge of a clipped box would hide the outline */
+  .project button:focus-visible {
+    outline-offset: -4px;
+  }
+}

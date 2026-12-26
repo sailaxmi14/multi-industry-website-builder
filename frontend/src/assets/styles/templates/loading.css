@@ -1,0 +1,84 @@
+/* Outline shown while a client website is loading. It has no industry
+   colours yet, so it stays neutral. */
+
+.site-loading {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+  /* Fast connections never see it: it fades in after a moment */
+  animation: fade-in 0.4s 0.15s ease-out both;
+}
+
+.site-loading > div {
+  max-width: 1288px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.6vw, 44px);
+}
+
+.site-loading i {
+  display: block;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #edf1f5 25%, #f8fafc 45%, #edf1f5 65%);
+  background-size: 300% 100%;
+  animation: loading-shine 1.5s ease-in-out infinite;
+}
+
+.loading-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100px;
+}
+
+.loading-bar i {
+  width: 74px;
+  height: 14px;
+}
+
+.loading-bar i:first-child {
+  width: 190px;
+  height: 42px;
+  margin-right: auto;
+}
+
+.loading-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.loading-hero > i {
+  height: 460px;
+  border-radius: 24px;
+}
+
+.loading-hero div i { height: 20px; margin-bottom: 18px; }
+.loading-hero div i:nth-child(1) { width: 38%; }
+.loading-hero div i:nth-child(2) { height: 72px; }
+.loading-hero div i:nth-child(3) { width: 80%; }
+.loading-hero div i:nth-child(4) { width: 170px; height: 52px; margin-top: 32px; }
+
+.site-loading .loading-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 56px;
+}
+
+.loading-cards i {
+  height: 200px;
+  border-radius: 18px;
+}
+
+@keyframes loading-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
+@media (max-width: 760px) {
+  .loading-bar { height: 84px; }
+  .loading-bar i:nth-child(n + 3) { display: none; }
+  .loading-hero, .site-loading .loading-cards { grid-template-columns: 1fr; gap: 28px; }
+  .loading-hero > i { height: 280px; }
+}

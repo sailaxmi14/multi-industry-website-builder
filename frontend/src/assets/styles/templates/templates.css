@@ -1,0 +1,19 @@
+/* Client websites.
+
+   Colours, fonts and corner radius come from the industry theme through the
+   --site-* variables (see utils/theme.js). Layouts respond to the width of
+   the website itself (container queries), so they also work in previews and
+   small pictures. The order matters: later files adjust earlier ones. */
+
+@import "./base.css";
+@import "./sections.css";
+@import "./contact.css";
+@import "./windows.css";
+@import "./medical.css";
+@import "./technology.css";
+@import "./property.css";
+@import "./food.css";
+@import "./corners.css";
+@import "./own-photo.css";
+@import "./narrow.css";
+@import "./motion.css";
