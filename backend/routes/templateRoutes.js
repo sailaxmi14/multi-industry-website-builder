@@ -4,7 +4,6 @@ import Template from "../models/Template.js";
 
 const router = express.Router();
 
-// Get the four price-tiered templates
 router.get("/", async (req, res) => {
   try {
     const templates = await Template.find({
