@@ -19,8 +19,7 @@ const connectDB = async () => {
   try {
     await connect();
   } catch (error) {
-    // Some Node.js versions on Windows lose the computer's DNS servers, so
-    // mongodb+srv addresses cannot be looked up. Retry with public DNS.
+    
     if (error.syscall !== "querySrv" || error.code !== "ECONNREFUSED") {
       throw error;
     }
