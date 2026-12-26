@@ -88,7 +88,6 @@ export const changePassword = async (req, res) => {
 
     if (!user) return notFound(res);
 
-    // 400, not 401: the login itself is still valid.
     if (!(await bcrypt.compare(currentPassword, user.password))) {
       return res.status(400).json({
         success: false,
