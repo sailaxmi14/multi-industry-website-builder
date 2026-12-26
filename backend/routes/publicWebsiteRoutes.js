@@ -7,7 +7,6 @@ import {
 
 const router = express.Router();
 
-// Get published website using unique slug
 router.get("/:slug", getPublicWebsite);
 
 export default router;
