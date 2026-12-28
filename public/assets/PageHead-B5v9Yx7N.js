@@ -1,0 +1,1 @@
+import{t as e}from"./usePageTitle-DZ6QYill.js";import{Nt as t}from"./index-CuKOZYMc.js";var n=t();function r({title:t,tabTitle:r=t,text:i,children:a}){return e(r),n.jsxs(`header`,{className:`page-head`,children:[n.jsxs(`div`,{children:[n.jsx(`h1`,{children:t}),i&&n.jsx(`p`,{children:i})]}),a&&n.jsx(`div`,{className:`page-head-actions`,children:a})]})}export{r as t};

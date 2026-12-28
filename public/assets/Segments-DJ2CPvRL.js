@@ -1,0 +1,1 @@
+import{Nt as e}from"./index-CuKOZYMc.js";var t=e();function n({label:e,options:n,value:r,onChange:i}){return t.jsx(`div`,{className:`segments`,role:`group`,"aria-label":e,children:n.map(([e,n,a])=>t.jsxs(`button`,{type:`button`,"aria-pressed":e===r,onClick:()=>i(e),children:[n,a!==void 0&&t.jsx(`small`,{children:a})]},e))})}export{n as t};

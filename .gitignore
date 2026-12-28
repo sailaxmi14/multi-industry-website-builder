@@ -1,0 +1,21 @@
+
+# Vite build output
+dist/
+
+# Local environment files
+.env.local
+.env.*.local
+
+# Firebase local cache
+.firebase/
+
+# Editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+firebase-debug.log

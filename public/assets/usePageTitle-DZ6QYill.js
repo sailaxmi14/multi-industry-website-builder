@@ -1,0 +1,1 @@
+import{Xt as e,Yt as t}from"./index-CuKOZYMc.js";var n=e(t(),1),r=`ClickNGo - Website Builder`;function i(e){n.useEffect(()=>(document.title=e?`${e} | ClickNGo`:r,()=>{document.title=r}),[e])}export{i as t};
